@@ -1,0 +1,30 @@
+/* Кольорова палітра, акценти класів, тіні, радіуси */
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --text: #182230;
+  --text-muted: #5b6b82;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --success: #16a34a;
+  --success-bg: #dcfce7;
+  --error: #dc2626;
+  --error-bg: #fee2e2;
+  --warning: #d97706;
+  --warning-bg: #fef3c7;
+  --radius: 16px;
+  --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  --shadow-hover: 0 12px 28px rgba(15, 23, 42, 0.12);
+
+  --g5: #0ea5e9;
+  --g5-bg: #e0f2fe;
+  --g6: #8b5cf6;
+  --g6-bg: #ede9fe;
+  --g7: #10b981;
+  --g7-bg: #d1fae5;
+  --g8: #f59e0b;
+  --g8-bg: #fef3c7;
+  --g9: #ef4444;
+  --g9-bg: #fee2e2;
+}

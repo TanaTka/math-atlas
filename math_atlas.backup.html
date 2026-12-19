@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MathAtlas — Карта правил і формул з математики (5–9 класи НУШ)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMath()"></script>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --text: #182230;
+      --text-muted: #5b6b82;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 12px 28px rgba(15, 23, 42, 0.12);
+
+      --g5: #0ea5e9;
+      --g5-bg: #e0f2fe;
+      --g6: #8b5cf6;
+      --g6-bg: #ede9fe;
+      --g7: #10b981;
+      --g7-bg: #d1fae5;
+      --g8: #f59e0b;
+      --g8-bg: #fef3c7;
+      --g9: #ef4444;
+      --g9-bg: #fee2e2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px 48px;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+    }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Progress Bar */
+    .progress-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin: 20px 0;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .progress-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.95rem;
+    }
+    .stat-item strong { color: var(--primary); font-size: 1.1rem; }
+    .progress-bar-wrap {
+      flex: 1;
+      min-width: 220px;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Search & Filters */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+    .search-box input {
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 16px 12px 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.98rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.1rem;
+      opacity: 0.55;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      min-height: 40px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .pill:hover { border-color: var(--primary); color: var(--primary); }
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Cards Grid: 1 col mobile, 2 cols tablet, 3 cols desktop */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 768px) {
+      .topics-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .topics-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .topic-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .topic-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: var(--accent, var(--primary));
+    }
+    .topic-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: #cbd5e1;
+    }
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .badge-grade { background: var(--accent-bg); color: var(--accent); }
+    .badge-subj { background: #f1f5f9; color: #334155; }
+    .badge-nmt { background: #dbeafe; color: #1d4ed8; }
+    .badge-memo { background: #fef3c7; color: #92400e; }
+    .badge-done { background: var(--success-bg); color: var(--success); }
+
+    .topic-card h3 {
+      font-size: 1.12rem;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+    .topic-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Topic Detail View */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      margin: 18px 0;
+      transition: all 0.2s;
+    }
+    .back-btn:hover { background: #f8fafc; border-color: var(--primary); color: var(--primary); }
+
+    .detail-hero {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      border-top: 6px solid var(--accent, var(--primary));
+    }
+    .detail-hero h1 { font-size: 1.7rem; margin: 10px 0 8px; }
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-success { background: var(--success); color: #fff; }
+
+    .block {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .block-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .keywords-box {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+    }
+    .keywords-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .kw-chip {
+      background: #fff;
+      border: 1px solid #bae6fd;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .analogy-box {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+    .formula-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      overflow-x: auto;
+    }
+    .svg-wrap {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+    .svg-wrap svg { max-width: 100%; height: auto; }
+    .example-card {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--primary);
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+    .example-task { font-weight: 600; margin-bottom: 6px; }
+    .mistake-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 768px) {
+      .mistake-row { grid-template-columns: 1fr 1fr; }
+    }
+    .mistake-wrong {
+      background: var(--error-bg);
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 12px 14px;
+      overflow-x: auto;
+    }
+    .mistake-right {
+      background: var(--success-bg);
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      overflow-x: auto;
+    }
+    .tips-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tips-list li {
+      padding-left: 24px;
+      position: relative;
+    }
+    .tips-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    /* Related Links */
+    .related-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .related-btn {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      min-height: 40px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+    }
+    .related-btn:hover { background: #e0f2fe; border-color: #7dd3fc; }
+
+    /* Quiz 2x2 Grid */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 768px) {
+      .quiz-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .quiz-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .quiz-q { font-weight: 700; font-size: 0.96rem; }
+    .quiz-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .quiz-opt {
+      text-align: left;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
+    .quiz-opt.correct { background: var(--success-bg); border-color: var(--success); color: #14532d; font-weight: 600; }
+    .quiz-opt.wrong { background: var(--error-bg); border-color: var(--error); color: #7f1d1d; }
+    .quiz-expl {
+      font-size: 0.86rem;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #eff6ff;
+      color: #1e3a8a;
+    }
+
+    /* Flashcards 3D */
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .fc-stage {
+      perspective: 1000px;
+      max-width: 620px;
+      margin: 0 auto 20px;
+    }
+    .fc-card {
+      width: 100%;
+      min-height: 280px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      cursor: pointer;
+    }
+    .fc-card.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-hover);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      overflow-x: auto;
+    }
+    .fc-back {
+      transform: rotateY(180deg);
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+    .fc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    .hidden { display: none !important; }
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo" onclick="showMainView()">
+      <div class="logo-badge">∑</div>
+      <div>MathAtlas <span style="font-size:0.75rem;font-weight:600;color:var(--text-muted);display:block;line-height:1;">НУШ • 5–9 класи + НМТ</span></div>
+    </div>
+    <nav class="nav-tabs">
+      <button id="tab-cheats" class="nav-tab active" onclick="switchTab('cheats')">📚 Шпаргалки</button>
+      <button id="tab-cards" class="nav-tab" onclick="switchTab('cards')">🃏 Тренажер формул</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Main Cheatsheets View -->
+  <section id="view-cheats">
+    <div class="progress-card">
+      <div class="progress-stats">
+        <div class="stat-item">Вивчено тем: <strong id="stat-learned">0</strong> / <span id="stat-total">15</span></div>
+        <div class="stat-item">Тести на 100%: <strong id="stat-perfect">0</strong> / <span id="stat-total-quiz">15</span></div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div id="progress-fill" class="progress-bar-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input id="search-input" type="text" placeholder="Пошук за назвою теми, терміном чи формулою..." oninput="renderTopicsGrid()">
+      </div>
+      <div class="filter-pills" id="filter-pills">
+        <button class="pill active" data-filter="all" onclick="setFilter('all')">Усі теми</button>
+        <button class="pill" data-filter="5" onclick="setFilter('5')">5 клас</button>
+        <button class="pill" data-filter="6" onclick="setFilter('6')">6 клас</button>
+        <button class="pill" data-filter="7" onclick="setFilter('7')">7 клас</button>
+        <button class="pill" data-filter="8" onclick="setFilter('8')">8 клас</button>
+        <button class="pill" data-filter="9" onclick="setFilter('9')">9 клас</button>
+        <button class="pill" data-filter="nmt" onclick="setFilter('nmt')">📘 Є в довіднику НМТ</button>
+        <button class="pill" data-filter="learned" onclick="setFilter('learned')">✅ Вивчені</button>
+      </div>
+    </div>
+
+    <div id="topics-grid" class="topics-grid"></div>
+  </section>
+
+  <!-- Topic Detail View -->
+  <section id="view-detail" class="hidden"></section>
+
+  <!-- Flashcards Trainer View -->
+  <section id="view-cards" class="hidden">
+    <div class="progress-card" style="margin-top:20px;">
+      <div class="progress-stats">
+        <div class="stat-item">Картка: <strong id="fc-index">0</strong> / <span id="fc-total">0</span></div>
+        <div class="stat-item">Вивчено («Знаю!»): <strong id="fc-known-count">0</strong></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="shuffleFlashcards()">🔀 Перемішати</button>
+      </div>
+    </div>
+
+    <div class="fc-controls">
+      <div class="filter-pills" id="fc-filters">
+        <button class="pill active" data-fc="all" onclick="setFcFilter('all')">Усі</button>
+        <button class="pill" data-fc="5" onclick="setFcFilter('5')">5 кл</button>
+        <button class="pill" data-fc="6" onclick="setFcFilter('6')">6 кл</button>
+        <button class="pill" data-fc="7" onclick="setFcFilter('7')">7 кл</button>
+        <button class="pill" data-fc="8" onclick="setFcFilter('8')">8 кл</button>
+        <button class="pill" data-fc="9" onclick="setFcFilter('9')">9 кл</button>
+        <button class="pill" data-fc="review" onclick="setFcFilter('review')">🔄 На повторення</button>
+      </div>
+    </div>
+
+    <div id="fc-container"></div>
+  </section>
+</main>
+
+<script>
+const GRADE_COLORS = {
+  5: { color: '#0ea5e9', bg: '#e0f2fe' },
+  6: { color: '#8b5cf6', bg: '#ede9fe' },
+  7: { color: '#10b981', bg: '#d1fae5' },
+  8: { color: '#f59e0b', bg: '#fef3c7' },
+  9: { color: '#ef4444', bg: '#fee2e2' }
+};
+
+const TOPICS = [
+  // ===== 5 КЛАС =====
+  {
+    id: 'g5-fractions',
+    grade: 5,
+    subject: 'Математика',
+    title: 'Звичайні та десяткові дроби',
+    shortDesc: 'Як порівнювати, додавати та віднімати дроби й переводити їх у десятковий запис.',
+    inNmtSheet: false,
+    related: { prev: [], next: ['g5-percent', 'g6-ratio'] },
+    keywords: ['Чисельник', 'Знаменник', 'Правильний дріб', '$\frac{a}{b}$', 'Десяткова кома'],
+    summary: 'Звичайний дріб показує, на скільки рівних частин поділили ціле (знаменник) і скільки таких частин узяли (чисельник). Десятковий дріб — це зручний запис дробу зі знаменником 10, 100, 1000 тощо.',
+    analogy: 'Уяви це так: піцу розрізали на 8 шматків. Ти з’їв 3 шматки — це $\frac{3}{8}$. А якщо в гаманці 1 грн 50 коп., то це 1,5 грн.',
+    formulas: [
+      'Додавання з однаковими знаменниками: $$\frac{a}{c} + \frac{b}{c} = \frac{a+b}{c}$$',
+      'Переведення у десятковий дріб: поділи чисельник на знаменник (або зведи знаменник до 10, 100, 1000).',
+      'Додавання десяткових дробів: записуй числа в стовпчик так, щоб кома була під комою.'
+    ],
+    examples: [
+      { task: 'Обчисли: $\frac{2}{7} + \frac{3}{7}$', solution: 'Знаменники однакові, додаємо чисельники: $\frac{2+3}{7} = \frac{5}{7}$.' },
+      { task: 'Переведи $\frac{3}{4}$ у десятковий дріб.', solution: 'Домножимо чисельник і знаменник на 25: $\frac{3 \cdot 25}{4 \cdot 25} = \frac{75}{100} = 0{,}75$.' },
+      { task: 'Обчисли: $2{,}4 + 1{,}35$', solution: 'Вирівнюємо кількість знаків: $2{,}40 + 1{,}35 = 3{,}75$.' }
+    ],
+    mistakes: [
+      { wrong: '$\frac{2}{5} + \frac{1}{5} = \frac{3}{10}$ (додавати знаменники не можна!)', right: '$\frac{2}{5} + \frac{1}{5} = \frac{3}{5}$ (знаменник залишається тим самим).' },
+      { wrong: '$0{,}3 > 0{,}25$ (плутанина через кількість цифр: 25 > 3)', right: '$0{,}30 > 0{,}25$, бо $30 > 25$.' }
+    ],
+    tips: [
+      'Знаменник завжди «внизу» — він підказує, на скільки частин поділили.',
+      'У десяткових дробах можна дописувати нулі справа — число не зміниться: $1{,}2 = 1{,}20$.',
+      'Запам’ятай трійку: $\frac{1}{2}=0{,}5$, $\frac{1}{4}=0{,}25$, $\frac{1}{5}=0{,}2$.'
+    ],
+    quiz: [
+      { q: 'Обчисліть $\frac{4}{9} + \frac{2}{9}$:', options: ['$\frac{6}{18}$', '$\frac{6}{9}$ (або $\frac{2}{3}$)', '$\frac{2}{9}$', '$\frac{8}{9}$'], correct: 1, explanation: 'Додаємо лише чисельники: $4+2=6$, знаменник $9$ залишаємо. Після скорочення на 3 отримуємо $\frac{2}{3}$.' },
+      { q: 'Який десятковий дріб дорівнює $\frac{3}{5}$?', options: ['$0{,}35$', '$0{,}53$', '$0{,}6$', '$0{,}3$'], correct: 2, explanation: '$\frac{3}{5} = \frac{6}{10} = 0{,}6$.' },
+      { q: 'Скільки буде $3{,}5 + 0{,}25$?', options: ['$3{,}30$', '$3{,}75$', '$6{,}0$', '$3{,}28$'], correct: 1, explanation: 'Записуємо кому під комою: $3{,}50 + 0{,}25 = 3{,}75$.' },
+      { q: 'Який із дробів найбільший?', options: ['$0{,}45$', '$0{,}5$', '$0{,}09$', '$0{,}499$'], correct: 1, explanation: '$0{,}5 = 0{,}500$, що більше за $0{,}499$ і $0{,}45$.' }
+    ],
+    flashcards: [
+      { front: 'Як додати дроби з однаковими знаменниками?', back: '$$\frac{a}{c} + \frac{b}{c} = \frac{a+b}{c}$$', hint: 'Додаємо чисельники, знаменник не чіпаємо.' },
+      { front: 'Чому дорівнює $\frac{1}{4}$ у десятковому вигляді?', back: '$$0{,}25$$', hint: 'Поділи 100 на 4.' }
+    ]
+  },
+  {
+    id: 'g5-percent',
+    grade: 5,
+    subject: 'Математика',
+    title: 'Відсотки (знаходження відсотка від числа)',
+    shortDesc: 'Що таке 1%, як переводити відсотки в дроби та знаходити знижки.',
+    inNmtSheet: false,
+    related: { prev: ['g5-fractions'], next: ['g6-ratio'] },
+    keywords: ['Відсоток', '$1\%$', 'Ціле ($100\%$)', 'Знижка', 'Націнка'],
+    summary: 'Один відсоток ($1\%$) — це одна сота частина числа ($0{,}01$). Усе число завжди становить $100\%$.',
+    analogy: 'Уяви це так: 1 метр = 100 см. Тоді 1 см — це рівно $1\%$ від метра, а 50 см — це $50\%$.',
+    formulas: [
+      '$$1\% = \frac{1}{100} = 0{,}01$$',
+      'Щоб знайти $p\%$ від числа $A$: $$\frac{A}{100} \cdot p = A \cdot \frac{p}{100}$$',
+      'Переведення у число: поділи відсоток на 100 ($25\% = 0{,}25$).'
+    ],
+    examples: [
+      { task: 'Знайди $20\%$ від числа $150$.', solution: '$150 \cdot 0{,}20 = 30$.' },
+      { task: 'Книга коштує 400 грн. Знижка — $15\%$. Яка знижка в гривнях?', solution: '$400 \cdot 0{,}15 = 60$ грн.' },
+      { task: 'Запиши $7\%$ десятковим дробом.', solution: '$7 : 100 = 0{,}07$.' }
+    ],
+    mistakes: [
+      { wrong: '$5\% = 0{,}5$', right: '$5\% = 0{,}05$ (а $0{,}5$ — це $50\%$!).' },
+      { wrong: 'Множити число одразу на кількість відсотків: $20\%$ від 50 = $1000$', right: 'Спочатку ділимо на 100: $50 : 100 \cdot 20 = 10$.' }
+    ],
+    tips: [
+      '$50\%$ — це половина числа (поділи на 2).',
+      '$25\%$ — це чверть числа (поділи на 4).',
+      '$10\%$ — просто перенеси кому на один знак ліворуч.'
+    ],
+    quiz: [
+      { q: 'Запишіть $8\%$ у вигляді десяткового дробу:', options: ['$0{,}8$', '$0{,}08$', '$0{,}008$', '$8{,}0$'], correct: 1, explanation: '$8\% = \frac{8}{100} = 0{,}08$.' },
+      { q: 'Знайдіть $10\%$ від $240$:', options: ['$2{,}4$', '$24$', '$2400$', '$48$'], correct: 1, explanation: '$240 \cdot 0{,}1 = 24$.' },
+      { q: 'Товар коштував 500 грн і подешевшав на $20\%$. Яка нова ціна?', options: ['$100$ грн', '$400$ грн', '$480$ грн', '$350$ грн'], correct: 1, explanation: 'Знижка: $500 \cdot 0{,}2 = 100$ грн. Нова ціна: $500 - 100 = 400$ грн.' },
+      { q: 'Скільки відсотків становить половина числа?', options: ['$25\%$', '$50\%$', '$100\%$', '$2\%$'], correct: 1, explanation: 'Половина — це $\frac{1}{2} = 0{,}5 = 50\%$.' }
+    ],
+    flashcards: [
+      { front: 'Що таке $1\%$?', back: '$$\frac{1}{100} = 0{,}01$$', hint: 'Одна сота частина.' },
+      { front: 'Як знайти $p\%$ від числа $A$?', back: '$$A \cdot \frac{p}{100}$$', hint: 'Поділи на 100 і помнож на $p$.' }
+    ]
+  },
+  {
+    id: 'g5-area',
+    grade: 5,
+    subject: 'Математика',
+    title: 'Площа й периметр прямокутника і квадрата',
+    shortDesc: 'Основні формули для обчислення довжини межі та площі фігури.',
+    inNmtSheet: true,
+    related: { prev: [], next: ['g8-pythagoras'] },
+    svg: `<svg width="260" height="120" viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="25" width="120" height="70" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" rx="3"/>
+      <text x="80" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0369a1">a</text>
+      <text x="10" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="#0369a1">b</text>
+      <text x="80" y="65" text-anchor="middle" font-size="12" fill="#0f172a">S = a·b</text>
+      <rect x="170" y="25" width="70" height="70" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5" rx="3"/>
+      <text x="205" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#6d28d9">a</text>
+      <text x="205" y="65" text-anchor="middle" font-size="12" fill="#0f172a">S = a²</text>
+    </svg>`,
+    keywords: ['Периметр $P$', 'Площа $S$', 'Сторона $a, b$', 'см$^2$', 'м$^2$'],
+    summary: 'Периметр — це сума довжин усіх сторін (довжина паркану). Площа — це розмір поверхні всередині фігури (скільки фарби треба).',
+    analogy: 'Уяви це так: паркан навколо городу — це периметр $P$, а сама трава всередині городу — це площа $S$.',
+    formulas: [
+      'Прямокутник: $$P = 2(a + b), \quad S = a \cdot b$$',
+      'Квадрат: $$P = 4a, \quad S = a^2$$'
+    ],
+    examples: [
+      { task: 'Прямокутник має сторони 5 см і 8 см. Знайди $P$ і $S$.', solution: '$P = 2(5+8) = 26$ см; $S = 5 \cdot 8 = 40$ см$^2$.' },
+      { task: 'Сторона квадрата 6 м. Знайди площу.', solution: '$S = 6^2 = 36$ м$^2$.' },
+      { task: 'Площа прямокутника 24 см$^2$, одна сторона 4 см. Знайди другу.', solution: '$b = S : a = 24 : 4 = 6$ см.' }
+    ],
+    mistakes: [
+      { wrong: 'Записувати площу в см замість см$^2$.', right: 'Периметр у см (м), а площа завжди у см$^2$ (м$^2$).' },
+      { wrong: 'Плутати $P = a + b$ без множення на 2.', right: 'У прямокутника 4 сторони, тому $P = 2(a + b)$.' }
+    ],
+    tips: [
+      'Перед обчисленням перевір, чи однакові одиниці вимірювання (см із см, м із м).',
+      'Квадрат — це теж прямокутник, тільки в нього $a = b$.'
+    ],
+    quiz: [
+      { q: 'Периметр квадрата зі стороною 7 см дорівнює:', options: ['14 см', '28 см', '49 см$^2$', '21 см'], correct: 1, explanation: '$P = 4a = 4 \cdot 7 = 28$ см.' },
+      { q: 'Площа прямокутника зі сторонами 4 м і 9 м:', options: ['26 м$^2$', '13 м$^2$', '36 м$^2$', '18 м$^2$'], correct: 2, explanation: '$S = a \cdot b = 4 \cdot 9 = 36$ м$^2$.' },
+      { q: 'Якщо $P = 20$ см, а одна сторона квадрата...', options: ['4 см', '5 см', '10 см', '2 см'], correct: 1, explanation: '$a = P : 4 = 20 : 4 = 5$ см.' },
+      { q: 'У яких одиницях вимірюється площа?', options: ['см', 'м', 'м$^2$', 'кг'], correct: 2, explanation: 'Площа вимірюється у квадратних одиницях.' }
+    ],
+    flashcards: [
+      { front: 'Формула периметра прямокутника', back: '$$P = 2(a + b)$$', hint: 'Сума всіх чотирьох сторін.' },
+      { front: 'Формула площі квадрата', back: '$$S = a^2$$', hint: 'Сторона, помножена сама на себе.' }
+    ]
+  },
+
+  // ===== 6 КЛАС =====
+  {
+    id: 'g6-gcd-lcm',
+    grade: 6,
+    subject: 'Математика',
+    title: 'Подільність чисел (НСД і НСК)',
+    shortDesc: 'Ознаки подільності на 2, 3, 5, 9, 10, а також знаходження НСД і НСК.',
+    inNmtSheet: false,
+    related: { prev: ['g5-fractions'], next: ['g6-ratio'] },
+    keywords: ['НСД', 'НСК', 'Прості числа', 'Ознаки подільності', 'Розклад на множники'],
+    summary: 'НСД (найбільший спільний дільник) — найбільше число, на яке діляться обидва числа. НСК (найменше спільне кратне) — найменше число, яке саме ділиться на обидва числа.',
+    analogy: 'Уяви це так: НСД — це найбільший однаковий розмір плитки, якою можна без різання викласти підлогу. НСК — це день, коли двоє друзів, які ходять у басейн раз на 4 і 6 днів, знову зустрінуться там разом.',
+    formulas: [
+      'Ознака на 3 і 9: сума цифр числа ділиться на 3 (або на 9).',
+      'НСД: беремо <strong>спільні</strong> прості множники у <strong>найменших</strong> степенях.',
+      'НСК: беремо <strong>усі</strong> прості множники у <strong>найбільших</strong> степенях.'
+    ],
+    examples: [
+      { task: 'Знайди НСД(12; 18).', solution: '$12 = 2^2 \cdot 3$, $18 = 2 \cdot 3^2$. Спільні: $2 \cdot 3 = 6$.' },
+      { task: 'Знайди НСК(12; 18).', solution: 'Беремо найбільші степені: $2^2 \cdot 3^2 = 4 \cdot 9 = 36$.' },
+      { task: 'Чи ділиться 459 на 9?', solution: 'Сума цифр: $4+5+9=18$. $18$ ділиться на $9$ — так!' }
+    ],
+    mistakes: [
+      { wrong: 'Плутати НСД і НСК (брати більше замість меншого).', right: 'Запам’ятай: НСД $\le$ меншого з чисел, НСК $\ge$ більшого з чисел.' },
+      { wrong: 'Вважати число 1 простим.', right: '1 не є ні простим, ні складеним числом.' }
+    ],
+    tips: [
+      'Парне число завжди ділиться на 2; закінчується на 0 або 5 — ділиться на 5.',
+      'НСК зручно використовувати для зведення дробів до спільного знаменника.'
+    ],
+    quiz: [
+      { q: 'Чому дорівнює НСД(8; 12)?', options: ['2', '4', '24', '8'], correct: 1, explanation: 'Найбільше число, на яке діляться 8 і 12 — це 4.' },
+      { q: 'Чому дорівнює НСК(4; 6)?', options: ['2', '12', '24', '10'], correct: 1, explanation: 'Найменше число, яке ділиться на 4 і на 6 — це 12.' },
+      { q: 'Яке число ділиться на 3?', options: ['124', '235', '123', '401'], correct: 2, explanation: 'Сума цифр 123: $1+2+3=6$, ділиться на 3.' },
+      { q: 'Найменше просте число — це:', options: ['0', '1', '2', '3'], correct: 2, explanation: '2 — найменше і єдине парне просте число.' }
+    ],
+    flashcards: [
+      { front: 'Як знайти НСД через прості множники?', back: 'Перемножити СПІЛЬНІ множники в найменших степенях.', hint: 'НСД завжди не більший за самі числа.' },
+      { front: 'Ознака подільності на 9', back: 'Сума цифр числа ділиться на 9.', hint: 'Склади всі цифри числа.' }
+    ]
+  },
+  {
+    id: 'g6-ratio',
+    grade: 6,
+    subject: 'Математика',
+    title: 'Пропорції та пряма пропорційність',
+    shortDesc: 'Основна властивість пропорції «хрест-навхрест» і розв’язування текстових задач.',
+    inNmtSheet: false,
+    related: { prev: ['g5-fractions', 'g5-percent'], next: ['g7-linear'] },
+    keywords: ['Пропорція', 'Крайні члени', 'Середні члени', '$a:b = c:d$', 'Масштаб'],
+    summary: 'Пропорція — це рівність двох відношень. Її головна суперсила — правило «хрест-навхрест», яке миттєво знаходить невідомий елемент.',
+    analogy: 'Уяви це так: якщо 2 кг яблук коштують 60 грн, то 4 кг коштуватимуть удвічі більше — 120 грн. Це і є пряма пропорційність.',
+    formulas: [
+      '$$\frac{a}{b} = \frac{c}{d} \iff a \cdot d = b \cdot c$$',
+      'Щоб знайти невідомий крайній член: $$x = \frac{b \cdot c}{d}$$'
+    ],
+    examples: [
+      { task: 'Розв’яжи: $\frac{x}{6} = \frac{5}{3}$', solution: '$x = \frac{6 \cdot 5}{3} = 10$.' },
+      { task: '3 зошити коштують 45 грн. Скільки коштують 5 таких зошитів?', solution: '$\frac{3}{45} = \frac{5}{x} \Rightarrow x = \frac{45 \cdot 5}{3} = 75$ грн.' },
+      { task: 'Перевір пропорцію $2:4 = 5:10$.', solution: '$2 \cdot 10 = 20$ і $4 \cdot 5 = 20$. Рівність правильна!' }
+    ],
+    mistakes: [
+      { wrong: 'Множити сусідні числа: $a \cdot b = c \cdot d$.', right: 'Множимо тільки навхрест: $a \cdot d = b \cdot c$.' },
+      { wrong: 'Записувати в пропорції різні величини навпроти (гривні над кг).', right: 'Величини мають відповідати одна одній: кг під кг, грн під грн.' }
+    ],
+    tips: [
+      'Правило пропорції рятує в задачах на відсотки, швидкість і масштаб на НМТ.',
+      'Спершу скорочуй дріб у чисельнику й знаменнику, а потім множ!'
+    ],
+    quiz: [
+      { q: 'Розв’яжіть $\frac{x}{4} = \frac{3}{2}$:', options: ['6', '8', '2', '12'], correct: 0, explanation: '$x = \frac{4 \cdot 3}{2} = 6$.' },
+      { q: 'Основна властивість пропорції $\frac{a}{b} = \frac{c}{d}$:', options: ['$ab=cd$', '$ad=bc$', '$ac=bd$', '$a+d=b+c$'], correct: 1, explanation: 'Добуток крайніх членів дорівнює добутку середніх.' },
+      { q: 'За 2 год авто проїхало 140 км. Скільки проїде за 5 год з тією ж швидкістю?', options: ['280 км', '350 км', '300 км', '420 км'], correct: 1, explanation: '$140 : 2 = 70$ км/год; $70 \cdot 5 = 350$ км.' },
+      { q: 'Яка з рівностей є правильною пропорцією?', options: ['$1:2=3:5$', '$2:3=4:6$', '$3:4=6:9$', '$5:1=2:10$'], correct: 1, explanation: '$2 \cdot 6 = 12$ і $3 \cdot 4 = 12$.' }
+    ],
+    flashcards: [
+      { front: 'Основна властивість пропорції', back: '$$\frac{a}{b} = \frac{c}{d} \Rightarrow a \cdot d = b \cdot c$$', hint: 'Добуток навхрест.' }
+    ]
+  },
+  {
+    id: 'g6-rational',
+    grade: 6,
+    subject: 'Математика',
+    title: 'Додавання та віднімання раціональних чисел',
+    shortDesc: 'Робота з додатними й від’ємними числами та правило знаків.',
+    inNmtSheet: false,
+    related: { prev: ['g5-fractions'], next: ['g7-linear', 'g7-fsu'] },
+    keywords: ['Модуль $|x|$', 'Від’ємне число', 'Протилежні числа', 'Координатна пряма'],
+    summary: 'Додавання додатних і від’ємних чисел зручно рахувати через «борг» і «прибуток»: мінус — це борг, плюс — це гроші в кишені.',
+    analogy: 'Уяви це так: ти винен другу 5 грн ($-5$), а в тебе є 3 грн ($+3$). Віддав 3 грн — залишився винен 2 грн ($-2$).',
+    formulas: [
+      'Два мінуси: $-a - b = -(a + b)$',
+      'Різні знаки: ставимо знак числа з <strong>більшим модулем</strong> і від більшого віднімаємо менше.',
+      'Розкриття дужок: $a - (-b) = a + b$'
+    ],
+    examples: [
+      { task: '$-7 + 4$', solution: 'Більший модуль у $-7$, тому знак «$-$», а $7-4=3$. Відповідь: $-3$.' },
+      { task: '$-5 - 8$', solution: 'Обидва числа від’ємні, додаємо борги: $-(5+8) = -13$.' },
+      { task: '$6 - (-4)$', solution: 'Мінус перед мінусом дає плюс: $6 + 4 = 10$.' }
+    ],
+    mistakes: [
+      { wrong: '$-4 - 5 = +9$ (плутанина з правилом множення)', right: 'При додаванні/відніманні: $-4 - 5 = -9$.' },
+      { wrong: '$-10 + 3 = -13$', right: '$-10 + 3 = -7$ (знаки різні — віднімаємо модулі!).' }
+    ],
+    tips: [
+      'Сума протилежних чисел завжди дорівнює нулю: $-a + a = 0$.',
+      'Два мінуси підряд при розкритті дужок завжди дають плюс.'
+    ],
+    quiz: [
+      { q: 'Обчисліть $-8 + 5$:', options: ['$-13$', '$-3$', '$3$', '$13$'], correct: 1, explanation: 'Більший модуль у $-8$, тому $-(8-5)=-3$.' },
+      { q: 'Обчисліть $-6 - 9$:', options: ['$15$', '$-3$', '$-15$', '$3$'], correct: 2, explanation: 'Обидва від’ємні: $-(6+9)=-15$.' },
+      { q: 'Обчисліть $4 - (-7)$:', options: ['$-3$', '$-11$', '$11$', '$3$'], correct: 2, explanation: '$4 - (-7) = 4 + 7 = 11$.' },
+      { q: 'Чому дорівнює $|-12|$?', options: ['$-12$', '$12$', '$0$', '$1$'], correct: 1, explanation: 'Модуль — це відстань до нуля, вона завжди невід’ємна.' }
+    ],
+    flashcards: [
+      { front: 'Що дає $a - (-b)$?', back: '$$a + b$$', hint: 'Мінус на мінус дає плюс.' },
+      { front: 'Як скласти два від’ємні числа?', back: 'Додати їх модулі і поставити знак «$-$».', hint: 'Борг + борг = більший борг.' }
+    ]
+  },
+
+  // ===== 7 КЛАС =====
+  {
+    id: 'g7-fsu',
+    grade: 7,
+    subject: 'Алгебра',
+    title: 'Формули скороченого множення',
+    shortDesc: 'Різниця квадратів, квадрат суми та квадрат різниці — топ-формули алгебри.',
+    inNmtSheet: true,
+    related: { prev: ['g6-rational'], next: ['g8-quadratic', 'g9-parabola'] },
+    keywords: ['$(a+b)^2$', '$(a-b)^2$', '$a^2-b^2$', 'Розкладання на множники'],
+    summary: 'Формули скороченого множення (ФСМ) дозволяють миттєво розкривати дужки або розкладати многочлен на множники без довгого перемноження кожного доданку.',
+    analogy: 'Уяви це так: ФСМ — це швидкі клавіші (Ctrl+C / Ctrl+V) в алгебрі: один раз вивчив — економиш хвилини в кожному рівнянні.',
+    formulas: [
+      'Різниця квадратів: $$a^2 - b^2 = (a - b)(a + b)$$',
+      'Квадрат суми: $$(a + b)^2 = a^2 + 2ab + b^2$$',
+      'Квадрат різниці: $$(a - b)^2 = a^2 - 2ab + b^2$$'
+    ],
+    examples: [
+      { task: 'Розкрий дужки: $(x + 3)^2$', solution: '$x^2 + 2 \cdot x \cdot 3 + 3^2 = x^2 + 6x + 9$.' },
+      { task: 'Розклади на множники: $x^2 - 25$', solution: '$x^2 - 5^2 = (x - 5)(x + 5)$.' },
+      { task: 'Обчисли зручно: $49 \cdot 51$', solution: '$(50 - 1)(50 + 1) = 50^2 - 1^2 = 2500 - 1 = 2499$.' }
+    ],
+    mistakes: [
+      { wrong: '$(a + b)^2 = a^2 + b^2$ (найчастіша помилка на НМТ!)', right: '$(a + b)^2 = a^2 + 2ab + b^2$ — не забувай подвоєний добуток $2ab$!' },
+      { wrong: 'Розкладати суму квадратів: $a^2 + b^2 = (a+b)(a+b)$', right: 'Сума квадратів $a^2 + b^2$ на множники не розкладається!' }
+    ],
+    tips: [
+      'У формулах $(a \pm b)^2$ перед $b^2$ завжди стоїть плюс.',
+      'Ці 3 формули точно є в офіційному довіднику НМТ.'
+    ],
+    quiz: [
+      { q: 'Розкрийте $(x - 4)^2$:', options: ['$x^2 - 16$', '$x^2 - 8x + 16$', '$x^2 + 8x + 16$', '$x^2 - 4x + 16$'], correct: 1, explanation: 'За формулою: $x^2 - 2 \cdot x \cdot 4 + 4^2 = x^2 - 8x + 16$.' },
+      { q: 'Розкладіть на множники $9 - a^2$:', options: ['$(3-a)^2$', '$(3-a)(3+a)$', '$(a-3)(a+3)$', '$(9-a)(9+a)$'], correct: 1, explanation: '$3^2 - a^2 = (3-a)(3+a)$.' },
+      { q: 'Спростіть $(2a + 1)^2$:', options: ['$4a^2 + 1$', '$2a^2 + 4a + 1$', '$4a^2 + 4a + 1$', '$4a^2 + 2a + 1$'], correct: 2, explanation: '$(2a)^2 + 2\cdot 2a\cdot 1 + 1^2 = 4a^2 + 4a + 1$.' },
+      { q: 'Чому дорівнює $(x-5)(x+5)$?', options: ['$x^2 - 10$', '$x^2 + 25$', '$x^2 - 25$', '$x^2 - 10x + 25$'], correct: 2, explanation: 'Це формула різниці квадратів: $x^2 - 5^2 = x^2 - 25$.' }
+    ],
+    flashcards: [
+      { front: 'Формула квадрата суми $(a+b)^2$', back: '$$a^2 + 2ab + b^2$$', hint: 'Не забудь $2ab$!' },
+      { front: 'Формула різниці квадратів $a^2 - b^2$', back: '$$(a - b)(a + b)$$', hint: 'Добуток різниці на суму.' }
+    ]
+  },
+  {
+    id: 'g7-linear',
+    grade: 7,
+    subject: 'Алгебра',
+    title: 'Лінійні рівняння та функції (y = kx + b)',
+    shortDesc: 'Рівняння прямої, кутовий коефіцієнт k та перетин з віссю OY.',
+    inNmtSheet: false,
+    related: { prev: ['g6-rational', 'g6-ratio'], next: ['g9-parabola'] },
+    svg: `<svg width="220" height="160" viewBox="0 0 220 160" xmlns="http://www.w3.org/2000/svg">
+      <line x1="20" y1="110" x2="200" y2="110" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="90" y1="150" x2="90" y2="15" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="40" y1="140" x2="180" y2="25" stroke="#10b981" stroke-width="3"/>
+      <circle cx="90" cy="99" r="4" fill="#ef4444"/>
+      <text x="98" y="96" font-size="11" font-weight="700" fill="#ef4444">(0; b)</text>
+      <text x="195" y="126" font-size="12" font-weight="700" fill="#334155">x</text>
+      <text x="98" y="22" font-size="12" font-weight="700" fill="#334155">y</text>
+      <text x="150" y="34" font-size="12" font-weight="700" fill="#047857">y = kx + b</text>
+    </svg>`,
+    keywords: ['Пряма', 'Кутовий коефіцієнт $k$', 'Точка $(0; b)$', 'Зростає / спадає'],
+    summary: 'Графік лінійної функції $y = kx + b$ — це завжди пряма лінія. Число $k$ відповідає за нахил прямої, а $b$ — за висоту перетину з вертикальною віссю $OY$.',
+    analogy: 'Уяви це так: ти їдеш на таксі. $b$ — це фіксована плата за посадку, а $k$ — ціна за кожен кілометр ($x$).',
+    formulas: [
+      'Лінійна функція: $$y = kx + b$$',
+      'Якщо $k > 0$ — пряма зростає (йде вгору); якщо $k < 0$ — спадає.',
+      'Прямі паралельні, якщо їх $k_1 = k_2$.'
+    ],
+    examples: [
+      { task: 'Розв’яжи рівняння $3x - 7 = 8$.', solution: '$3x = 8 + 7 \Rightarrow 3x = 15 \Rightarrow x = 5$.' },
+      { task: 'У якій точці $y = 2x - 4$ перетинає вісь $OY$?', solution: 'Підставляємо $x=0$: $y=-4$. Точка $(0; -4)$.' },
+      { task: 'Чи зростає функція $y = -3x + 5$?', solution: 'Оскільки $k = -3 < 0$, функція спадає.' }
+    ],
+    mistakes: [
+      { wrong: 'Забути змінити знак при переносі числа через «=».', right: 'Переносиш доданок у інший бік — обов’язково міняй знак на протилежний.' },
+      { wrong: 'Плутати $k$ і $b$ (вважати $b$ коефіцієнтом біля $x$).', right: '$k$ — завжди множник біля $x$, а $b$ — вільний член.' }
+    ],
+    tips: [
+      'Щоб побудувати пряму, достатньо знайти всього 2 точки.',
+      'Для перетину з віссю $OX$ підстав $y=0$, а для $OY$ підстав $x=0$.'
+    ],
+    quiz: [
+      { q: 'Розв’яжіть $2x + 6 = 0$:', options: ['3', '-3', '6', '-6'], correct: 1, explanation: '$2x = -6 \Rightarrow x = -3$.' },
+      { q: 'Функція $y = 5x - 2$:', options: ['зростає', 'спадає', 'стала', 'парабола'], correct: 0, explanation: '$k = 5 > 0$, тому пряма зростає.' },
+      { q: 'Яка пряма паралельна до $y = 3x + 1$?', options: ['$y = -3x + 1$', '$y = 3x - 7$', '$y = x + 3$', '$y = 2x + 1$'], correct: 1, explanation: 'У паралельних прямих однакові $k = 3$.' },
+      { q: 'Де $y = -x + 4$ перетинає вісь $OY$?', options: ['$(4; 0)$', '$(0; 4)$', '$(0; -1)$', '$(0; -4)$'], correct: 1, explanation: 'При $x=0$: $y = 4$.' }
+    ],
+    flashcards: [
+      { front: 'За що відповідає число $k$ у $y = kx + b$?', back: 'За кут нахилу (зростає при $k>0$, спадає при $k<0$).', hint: 'Кутовий коефіцієнт.' },
+      { front: 'Координати перетину $y = kx + b$ з віссю $OY$', back: '$$(0; b)$$', hint: 'Просто підстав $x = 0$.' }
+    ]
+  },
+  {
+    id: 'g7-triangles',
+    grade: 7,
+    subject: 'Геометрія',
+    title: 'Ознаки рівності трикутників',
+    shortDesc: 'Три головні ознаки рівності трикутників: СКС, КСК та ССС.',
+    inNmtSheet: false,
+    related: { prev: [], next: ['g8-pythagoras', 'g9-sin-cos'] },
+    svg: `<svg width="240" height="110" viewBox="0 0 240 110" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="20,90 70,20 110,90" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+      <polygon points="130,90 180,20 220,90" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+      <text x="65" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">△ABC</text>
+      <text x="175" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">△A₁B₁C₁</text>
+      <text x="120" y="60" text-anchor="middle" font-size="16" font-weight="800" fill="#047857">=</text>
+    </svg>`,
+    keywords: ['СКС', 'КСК', 'ССС', 'Відповідні елементи', 'Доведення'],
+    summary: 'Щоб довести, що два трикутники повністю однакові, не потрібно вимірювати всі 6 елементів — достатньо перевірити 3 з них за однією з трьох ознак.',
+    analogy: 'Уяви це так: це як мінімальний набір інструкцій для 3D-принтера, за яким завжди надрукується точно такий самий трикутник.',
+    formulas: [
+      '<strong>I ознака (СКС):</strong> за двома сторонами і кутом <strong>між ними</strong>.',
+      '<strong>II ознака (КСК):</strong> за стороною і двома <strong>прилеглими</strong> до неї кутами.',
+      '<strong>III ознака (ССС):</strong> за трьома сторонами.'
+    ],
+    examples: [
+      { task: 'У $\triangle ABC$ і $\triangle KMN$: $AB=KM$, $BC=MN$, $\angle B = \angle M$. За якою ознакою вони рівні?', solution: 'Кут лежить між двома сторонами — за I ознакою (СКС).' },
+      { task: 'У $\triangle$ рівні всі три сторони. Яка це ознака?', solution: 'За III ознакою (ССС).' },
+      { task: 'Сума всіх кутів трикутника?', solution: 'Завжди $180^\circ$.' }
+    ],
+    mistakes: [
+      { wrong: 'Застосовувати I ознаку, якщо рівний кут НЕ лежить між рівними сторонами.', right: 'Кут обов’язково має бути утворений саме цими двома сторонами!' },
+      { wrong: 'Вважати, що є ознака рівності за трьома кутами (ККК).', right: 'За трьома кутами трикутники лише подібні, а не рівні.' }
+    ],
+    tips: [
+      'Спільна сторона двох трикутників завжди дорівнює сама собі.',
+      'Вертикальні кути завжди рівні.'
+    ],
+    quiz: [
+      { q: 'Якої ознаки рівності трикутників НЕ існує?', options: ['СКС', 'КСК', 'ССС', 'ККК'], correct: 3, explanation: 'За трьома кутами трикутники можуть бути різного розміру (подібні).' },
+      { q: 'Дві сторони і кут між ними — це:', options: ['I ознака', 'II ознака', 'III ознака', 'Не ознака'], correct: 0, explanation: 'I ознака рівності — СКС.' },
+      { q: 'Сума кутів у будь-якому трикутнику:', options: ['$90^\circ$', '$180^\circ$', '$360^\circ$', '$270^\circ$'], correct: 1, explanation: 'Класична теорема геометрії.' },
+      { q: 'Сторона і два прилеглі кути — це:', options: ['I ознака', 'II ознака', 'III ознака', 'Теорема Піфагора'], correct: 1, explanation: 'II ознака рівності — КСК.' }
+    ],
+    flashcards: [
+      { front: 'I ознака рівності трикутників', back: 'За двома сторонами і кутом МІЖ ними (СКС).', hint: 'Кут затиснутий між сторонами.' },
+      { front: 'III ознака рівності трикутників', back: 'За трьома сторонами (ССС).', hint: 'Три рівні сторони.' }
+    ]
+  },
+
+  // ===== 8 КЛАС =====
+  {
+    id: 'g8-quadratic',
+    grade: 8,
+    subject: 'Алгебра',
+    title: 'Квадратні рівняння та дискримінант',
+    shortDesc: 'Універсальний алгоритм розв’язування $ax^2 + bx + c = 0$ та теорема Вієта.',
+    inNmtSheet: true,
+    related: { prev: ['g7-fsu'], next: ['g9-parabola'] },
+    keywords: ['Дискримінант $D$', 'Корені $x_1, x_2$', 'Теорема Вієта', '$a, b, c$'],
+    summary: 'Дискримінант — це «індикатор», який одразу показує, скільки розв’язків має квадратне рівняння: два, один чи жодного.',
+    analogy: 'Уяви це так: дискримінант — це ключ від дверей. Якщо $D>0$ — є два входи (два корені), $D=0$ — один, $D<0$ — двері зачинені.',
+    formulas: [
+      '$$D = b^2 - 4ac$$',
+      '$$x_{1,2} = \frac{-b \pm \sqrt{D}}{2a}$$',
+      'Теорема Вієта (для $x^2 + px + q = 0$): $$x_1 + x_2 = -p, \quad x_1 \cdot x_2 = q$$'
+    ],
+    examples: [
+      { task: 'Розв’яжи $x^2 - 5x + 6 = 0$.', solution: '$D = (-5)^2 - 4\cdot 1\cdot 6 = 25 - 24 = 1$. $x_1 = \frac{5-1}{2} = 2$, $x_2 = \frac{5+1}{2} = 3$.' },
+      { task: 'За Вієтом знайди суму і добуток коренів $x^2 - 7x + 10 = 0$.', solution: '$x_1 + x_2 = 7$, $x_1 \cdot x_2 = 10$. (Корені: $2$ і $5$.)' },
+      { task: 'Скільки коренів має $x^2 + 4x + 5 = 0$?', solution: '$D = 16 - 20 = -4 < 0$ — дійсних коренів немає.' }
+    ],
+    mistakes: [
+      { wrong: 'Забути мінус перед $b$ у формулі $x_{1,2}$.', right: 'У чисельнику завжди $-b \pm \sqrt{D}$ (знак $b$ міняється на протилежний).' },
+      { wrong: 'Підносити від’ємне $b$ до квадрата й отримувати мінус: $(-5)^2 = -25$.', right: 'Квадрат будь-якого числа невід’ємний: $(-5)^2 = 25$.' }
+    ],
+    tips: [
+      'Спершу виписуй коефіцієнти $a, b, c$ зі знаками.',
+      'Якщо $a=1$, часто швидше підібрати корені за теоремою Вієта.'
+    ],
+    quiz: [
+      { q: 'Обчисліть дискримінант для $x^2 - 6x + 5 = 0$:', options: ['16', '56', '36', '1'], correct: 0, explanation: '$D = (-6)^2 - 4\cdot 1\cdot 5 = 36 - 20 = 16$.' },
+      { q: 'Скільки коренів має рівняння, якщо $D = 0$?', options: ['0', '1', '2', 'Безліч'], correct: 1, explanation: 'Один корінь: $x = -\frac{b}{2a}$.' },
+      { q: 'Сума коренів $x^2 + 8x + 7 = 0$ за Вієтом:', options: ['8', '-8', '7', '-7'], correct: 1, explanation: '$x_1 + x_2 = -p = -8$.' },
+      { q: 'Корені рівняння $x^2 - 9 = 0$:', options: ['тільки 3', '3 і -3', '9 і -9', 'немає'], correct: 1, explanation: '$x^2 = 9 \Rightarrow x = \pm 3$.' }
+    ],
+    flashcards: [
+      { front: 'Формула дискримінанта', back: '$$D = b^2 - 4ac$$', hint: 'Квадрат другого мінус 4 перших на третій.' },
+      { front: 'Формула коренів квадратного рівняння', back: '$$x_{1,2} = \frac{-b \pm \sqrt{D}}{2a}$$', hint: 'Не забудь мінус перед $b$ і $2a$ внизу.' }
+    ]
+  },
+  {
+    id: 'g8-roots',
+    grade: 8,
+    subject: 'Алгебра',
+    title: 'Квадратні корені та властивості',
+    shortDesc: 'Як працювати з $\sqrt{a}$, виносити множник з-під знака кореня та уникати помилок.',
+    inNmtSheet: true,
+    related: { prev: ['g7-fsu'], next: ['g8-pythagoras', 'g8-quadratic'] },
+    keywords: ['Арифметичний корінь', '$\sqrt{a}$', 'ОДЗ: $a \ge 0$', 'Властивості коренів'],
+    summary: 'Арифметичний квадратний корінь $\sqrt{a}$ — це невід’ємне число, квадрат якого дорівнює $a$.',
+    analogy: 'Уяви це так: корінь — це операція «скасування квадрата» (як кнопка Undo для $x^2$).',
+    formulas: [
+      '$$\sqrt{a \cdot b} = \sqrt{a} \cdot \sqrt{b} \quad (a \ge 0, b \ge 0)$$',
+      '$$\sqrt{\frac{a}{b}} = \frac{\sqrt{a}}{\sqrt{b}} \quad (a \ge 0, b > 0)$$',
+      '$$\sqrt{a^2} = |a|$$'
+    ],
+    examples: [
+      { task: 'Спрости $\sqrt{50}$.', solution: '$\sqrt{50} = \sqrt{25 \cdot 2} = 5\sqrt{2}$.' },
+      { task: 'Обчисли $\sqrt{9 \cdot 16}$.', solution: '$\sqrt{9} \cdot \sqrt{16} = 3 \cdot 4 = 12$.' },
+      { task: 'Обчисли $\sqrt{(-7)^2}$.', solution: '$|-7| = 7$ (арифметичний корінь завжди $\ge 0$!).' }
+    ],
+    mistakes: [
+      { wrong: '$\sqrt{a + b} = \sqrt{a} + \sqrt{b}$ (ЗАБОРОНЕНО!)', right: 'Корінь можна розбивати тільки для множення і ділення, НЕ для суми!' },
+      { wrong: '$\sqrt{16} = \pm 4$', right: 'Арифметичний корінь завжди додатний: $\sqrt{16} = 4$.' }
+    ],
+    tips: [
+      'Під коренем парного степеня не може бути від’ємного числа.',
+      'Спробуй вивчити квадрати чисел від 11 до 20 — це прискорить розв’язання в рази.'
+    ],
+    quiz: [
+      { q: 'Обчисліть $\sqrt{49}$:', options: ['-7', '7', '±7', '24.5'], correct: 1, explanation: 'Арифметичний корінь завжди невід’ємний: $7$.' },
+      { q: 'Спростіть $\sqrt{18}$:', options: ['$2\sqrt{3}$', '$3\sqrt{2}$', '$9\sqrt{2}$', '$6\sqrt{3}$'], correct: 1, explanation: '$\sqrt{9 \cdot 2} = 3\sqrt{2}$.' },
+      { q: 'Чому дорівнює $\sqrt{9 + 16}$?', options: ['7', '5', '25', '12'], correct: 1, explanation: 'Спочатку додаємо: $\sqrt{25} = 5$.' },
+      { q: 'Чому дорівнює $\sqrt{(-5)^2}$?', options: ['-5', '5', '25', 'не існує'], correct: 1, explanation: '$\sqrt{a^2} = |a| = |-5| = 5$.' }
+    ],
+    flashcards: [
+      { front: 'Формула $\sqrt{a^2}$', back: '$$|a|$$', hint: 'Завжди невід’ємне значення.' },
+      { front: 'Чи можна розбивати $\sqrt{a + b}$?', back: 'Ні! Тільки множення та ділення.', hint: 'Перевір на $\sqrt{9+16} = 5 \neq 3+4$.' }
+    ]
+  },
+  {
+    id: 'g8-pythagoras',
+    grade: 8,
+    subject: 'Геометрія',
+    title: 'Теорема Піфагора та площі чотирикутників',
+    shortDesc: 'Зв’язок катетів і гіпотенузи в прямокутному трикутнику та формули площ.',
+    inNmtSheet: true,
+    related: { prev: ['g5-area', 'g8-roots'], next: ['g9-sin-cos'] },
+    svg: `<svg width="240" height="130" viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="40,105 40,25 180,105" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+      <rect x="40" y="91" width="14" height="14" fill="none" stroke="#d97706" stroke-width="2"/>
+      <text x="26" y="68" font-size="13" font-weight="700" fill="#92400e">a</text>
+      <text x="110" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">b</text>
+      <text x="118" y="55" font-size="13" font-weight="700" fill="#b45309">c (гіпотенуза)</text>
+    </svg>`,
+    keywords: ['Катет $a, b$', 'Гіпотенуза $c$', '$c^2 = a^2 + b^2$', 'Паралелограм', 'Трапеція'],
+    summary: 'У будь-якому прямокутному трикутнику квадрат найдовшої сторони (гіпотенузи) дорівнює сумі квадратів двох інших сторін (катетів).',
+    analogy: 'Уяви це так: замість іти вздовж двох вулиць під прямим кутом ($a$ і $b$), ти зрізаєш по діагоналі через парк ($c$).',
+    formulas: [
+      'Теорема Піфагора: $$c^2 = a^2 + b^2$$',
+      'Паралелограм: $$S = a \cdot h$$',
+      'Трапеція: $$S = \frac{a + b}{2} \cdot h$$'
+    ],
+    examples: [
+      { task: 'Катети 3 см і 4 см. Знайди гіпотенузу.', solution: '$c = \sqrt{3^2 + 4^2} = \sqrt{9+16} = \sqrt{25} = 5$ см.' },
+      { task: 'Гіпотенуза 10 см, катет 6 см. Знайди інший катет.', solution: '$b = \sqrt{10^2 - 6^2} = \sqrt{64} = 8$ см.' },
+      { task: 'Основи трапеції 4 і 8 см, висота 5 см. Знайди площу.', solution: '$S = \frac{4+8}{2} \cdot 5 = 30$ см$^2$.' }
+    ],
+    mistakes: [
+      { wrong: 'Шукати катет через додавання: $b^2 = c^2 + a^2$.', right: 'Гіпотенуза найбільша! Для катета завжди віднімаємо: $b^2 = c^2 - a^2$.' },
+      { wrong: 'Забути добути квадратний корінь у кінці.', right: '$a^2 + b^2$ дає квадрат гіпотенузи, а не саму гіпотенузу!' }
+    ],
+    tips: [
+      'Запам’ятай «єгипетські» трійки: (3, 4, 5), (6, 8, 10), (5, 12, 13).',
+      'Усі ці формули площ і теорема Піфагора є в довіднику НМТ.'
+    ],
+    quiz: [
+      { q: 'Катети 6 і 8. Чому дорівнює гіпотенуза?', options: ['10', '14', '100', '2'], correct: 0, explanation: '$c = \sqrt{36+64} = 10$.' },
+      { q: 'Теорема Піфагора працює тільки для:', options: ['будь-якого △', 'рівнобедреного △', 'прямокутного △', 'тупокутного △'], correct: 2, explanation: 'Тільки для трикутника з кутом $90^\circ$.' },
+      { q: 'Площа паралелограма зі стороною 8 і висотою 5:', options: ['20', '40', '13', '80'], correct: 1, explanation: '$S = a \cdot h = 8 \cdot 5 = 40$.' },
+      { q: 'Площа трапеції з основами 3 і 7 та висотою 4:', options: ['20', '40', '10', '21'], correct: 0, explanation: '$S = \frac{3+7}{2} \cdot 4 = 20$.' }
+    ],
+    flashcards: [
+      { front: 'Теорема Піфагора', back: '$$c^2 = a^2 + b^2$$', hint: 'Квадрат гіпотенузи = сумі квадратів катетів.' },
+      { front: 'Площа трапеції', back: '$$S = \frac{a+b}{2} \cdot h$$', hint: 'Півсума основ на висоту.' }
+    ]
+  },
+
+  // ===== 9 КЛАС =====
+  {
+    id: 'g9-parabola',
+    grade: 9,
+    subject: 'Алгебра',
+    title: 'Квадратична функція (парабола) та нерівності',
+    shortDesc: 'Вершина параболи, напрямок віток та метод інтервалів для нерівностей.',
+    inNmtSheet: true,
+    related: { prev: ['g7-linear', 'g8-quadratic'], next: [] },
+    svg: `<svg width="220" height="160" viewBox="0 0 220 160" xmlns="http://www.w3.org/2000/svg">
+      <line x1="20" y1="125" x2="200" y2="125" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="110" y1="150" x2="110" y2="15" stroke="#64748b" stroke-width="1.5"/>
+      <path d="M 45 25 Q 110 190 175 25" fill="none" stroke="#ef4444" stroke-width="3"/>
+      <circle cx="110" cy="107" r="4" fill="#2563eb"/>
+      <text x="118" y="110" font-size="11" font-weight="700" fill="#2563eb">(x₀; y₀)</text>
+      <text x="194" y="140" font-size="12" font-weight="700" fill="#334155">x</text>
+      <text x="118" y="22" font-size="12" font-weight="700" fill="#334155">y</text>
+    </svg>`,
+    keywords: ['Парабола', 'Вершина $(x_0; y_0)$', 'Вітки вгору/вниз', 'Нулі функції'],
+    summary: 'Графік функції $y = ax^2 + bx + c$ — це парабола. Якщо $a > 0$, її вітки дивляться вгору (як усмішка), а якщо $a < 0$ — вниз.',
+    analogy: 'Уяви це так: парабола — це траєкторія м’яча, підкинутого вгору (при $a<0$), а вершина — найвища точка польоту.',
+    formulas: [
+      'Координати вершини: $$x_0 = -\frac{b}{2a}, \quad y_0 = a x_0^2 + b x_0 + c$$',
+      'Напрямок віток: $a > 0$ — вгору; $a < 0$ — вниз.'
+    ],
+    examples: [
+      { task: 'Знайди $x_0$ вершини параболи $y = x^2 - 4x + 3$.', solution: '$x_0 = -\frac{-4}{2 \cdot 1} = 2$.' },
+      { task: 'Куди напрямлені вітки $y = -2x^2 + 5$?', solution: 'Оскільки $a = -2 < 0$, вітки напрямлені вниз.' },
+      { task: 'Які нулі у функції $y = x^2 - 9$?', solution: '$x^2 - 9 = 0 \Rightarrow x = -3$ та $x = 3$.' }
+    ],
+    mistakes: [
+      { wrong: 'Забувати мінус у формулі $x_0 = -\frac{b}{2a}$.', right: 'Перед дробом завжди мінус: $x_0 = -\frac{b}{2a}$.' },
+      { wrong: 'Неправильно визначати знаки проміжків у нерівності.', right: 'При $a>0$ ззовні коренів знак «+», а між коренями «−».' }
+    ],
+    tips: [
+      'Вільний член $c$ — це точка перетину параболи з віссю $OY$: $(0; c)$.',
+      'Ось симетрії параболи завжди проходить через її вершину $x = x_0$.'
+    ],
+    quiz: [
+      { q: 'Куди напрямлені вітки параболи $y = -x^2 + 2x$?', options: ['Вгору', 'Вниз', 'Вліво', 'Вправо'], correct: 1, explanation: 'Коефіцієнт $a = -1 < 0$, тому вітки вниз.' },
+      { q: 'Абсциса вершини $x_0$ для $y = x^2 + 6x + 1$:', options: ['3', '-3', '6', '-6'], correct: 1, explanation: '$x_0 = -\frac{6}{2} = -3$.' },
+      { q: 'Точка перетину $y = 2x^2 - 5$ з віссю $OY$:', options: ['$(0; 2)$', '$(0; -5)$', '$(-5; 0)$', '$(0; 0)$'], correct: 1, explanation: 'При $x=0$: $y = -5$.' },
+      { q: 'Як називається графік квадратичної функції?', options: ['Пряма', 'Гіпербола', 'Парабола', 'Коло'], correct: 2, explanation: 'Це парабола.' }
+    ],
+    flashcards: [
+      { front: 'Формула $x_0$ вершини параболи', back: '$$x_0 = -\frac{b}{2a}$$', hint: 'Мінус $b$ поділити на $2a$.' }
+    ]
+  },
+  {
+    id: 'g9-progressions',
+    grade: 9,
+    subject: 'Алгебра',
+    title: 'Арифметична та геометрична прогресії',
+    shortDesc: 'Послідовності, де додаємо одне й те саме число ($d$) або множимо ($q$).',
+    inNmtSheet: true,
+    related: { prev: ['g6-ratio'], next: [] },
+    keywords: ['Різниця $d$', 'Знаменник $q$', '$n$-й член', 'Сума $S_n$'],
+    summary: 'В арифметичній прогресії кожний наступний член отримуємо ДОДАВАННЯМ сталого числа $d$. У геометричній — МНОЖЕННЯМ на стале число $q$.',
+    analogy: 'Уяви це так: щомісяця класти в скарбничку по 500 грн — це арифметична прогресія. А складні відсотки в банку (+10% щороку) — геометрична.',
+    formulas: [
+      'Арифметична: $$a_n = a_1 + d(n - 1), \quad S_n = \frac{a_1 + a_n}{2} \cdot n$$',
+      'Геометрична: $$b_n = b_1 \cdot q^{n-1}$$'
+    ],
+    examples: [
+      { task: 'Арифм. прогресія: $2, 5, 8, ...$. Знайди $a_{10}$.', solution: '$d = 3$. $a_{10} = 2 + 3 \cdot (10-1) = 29$.' },
+      { task: 'Геом. прогресія: $3, 6, 12, ...$. Знайди $b_5$.', solution: '$q = 2$. $b_5 = 3 \cdot 2^4 = 48$.' },
+      { task: 'Знайди суму $1+2+3+...+10$.', solution: '$S_{10} = \frac{1+10}{2} \cdot 10 = 55$.' }
+    ],
+    mistakes: [
+      { wrong: 'Множити $d$ на $n$ замість $(n-1)$.', right: 'До $n$-го члена робимо на 1 крок менше: $a_1 + d(n-1)$.' }
+    ],
+    tips: [
+      'Обидві формули ($a_n, S_n, b_n$) є в офіційному довіднику НМТ.'
+    ],
+    quiz: [
+      { q: 'У прогресії $4, 7, 10, ...$ різниця $d$ дорівнює:', options: ['4', '3', '7', '-3'], correct: 1, explanation: '$d = 7 - 4 = 3$.' },
+      { q: 'У геометричній прогресії $2, 6, 18, ...$ знаменник $q$:', options: ['4', '3', '12', '2'], correct: 1, explanation: '$q = 6 : 2 = 3$.' },
+      { q: 'Чому дорівнює $a_5$, якщо $a_1 = 1$, $d = 2$?', options: ['9', '10', '11', '8'], correct: 0, explanation: '$1 + 2 \cdot 4 = 9$.' },
+      { q: 'У якій прогресії члени знаходять множенням?', options: ['Арифметичній', 'Геометричній', 'Лінійній', 'Сталій'], correct: 1, explanation: 'У геометричній прогресії.' }
+    ],
+    flashcards: [
+      { front: 'Формула $n$-го члена арифм. прогресії', back: '$$a_n = a_1 + d(n - 1)$$', hint: 'Кроків на 1 менше за $n$.' },
+      { front: 'Формула $n$-го члена геом. прогресії', back: '$$b_n = b_1 \cdot q^{n-1}$$', hint: 'Степінь $q$ дорівнює $n-1$.' }
+    ]
+  },
+  {
+    id: 'g9-sin-cos',
+    grade: 9,
+    subject: 'Геометрія',
+    title: 'Теореми синусів і косинусів',
+    shortDesc: 'Знаходження сторін і кутів у будь-якому довільному трикутнику.',
+    inNmtSheet: true,
+    related: { prev: ['g7-triangles', 'g8-pythagoras'], next: [] },
+    svg: `<svg width="240" height="125" viewBox="0 0 240 125" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="30,105 100,20 210,105" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+      <text x="55" y="60" font-size="13" font-weight="700" fill="#991b1b">c</text>
+      <text x="165" y="60" font-size="13" font-weight="700" fill="#991b1b">a</text>
+      <text x="120" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">b</text>
+      <text x="18" y="112" font-size="12" font-weight="700" fill="#7f1d1d">A</text>
+      <text x="98" y="15" font-size="12" font-weight="700" fill="#7f1d1d">B</text>
+      <text x="215" y="112" font-size="12" font-weight="700" fill="#7f1d1d">C</text>
+    </svg>`,
+    keywords: ['Теорема косинусів', 'Теорема синусів', 'Радіус $R$', '$\cos \alpha$'],
+    summary: 'Коли трикутник не прямокутний, теорема Піфагора не працює. Тоді на допомогу приходять теореми косинусів та синусів — вони працюють для ВСІХ трикутників.',
+    analogy: 'Уяви це так: теорема косинусів — це «прокачана» теорема Піфагора з поправкою на кут ($-2ab\cos C$).',
+    formulas: [
+      'Теорема косинусів: $$c^2 = a^2 + b^2 - 2ab \cos \gamma$$',
+      'Теорема синусів: $$\frac{a}{\sin \alpha} = \frac{b}{\sin \beta} = \frac{c}{\sin \gamma} = 2R$$'
+    ],
+    examples: [
+      { task: 'Коли використовувати теорему косинусів?', solution: 'Коли відомі 2 сторони і кут між ними (або всі 3 сторони).' },
+      { task: 'Коли використовувати теорему синусів?', solution: 'Коли відома сторона і протилежний кут (або треба знайти радіус $R$ описаного кола).' }
+    ],
+    mistakes: [
+      { wrong: 'Забути мінус перед $2ab\cos\gamma$ у теоремі косинусів.', right: 'Правильно: $c^2 = a^2 + b^2 - 2ab\cos\gamma$.' },
+      { wrong: 'Забути, що $\frac{a}{\sin\alpha} = 2R$, а не $R$.', right: 'Співвідношення дорівнює саме діаметру $2R$!' }
+    ],
+    tips: [
+      'Якщо $\gamma = 90^\circ$, то $\cos 90^\circ = 0$, і теорема косинусів перетворюється на теорему Піфагора.',
+      'Обидві теореми повністю надруковані в довіднику НМТ.'
+    ],
+    quiz: [
+      { q: 'Чому дорівнює $\cos 90^\circ$?', options: ['1', '0', '-1', '0.5'], correct: 1, explanation: 'Тому при $90^\circ$ теорема косинусів стає теоремою Піфагора.' },
+      { q: 'У теоремі синусів $\frac{a}{\sin\alpha}$ дорівнює:', options: ['$R$', '$2R$', '$r$', '$\pi R$'], correct: 1, explanation: 'Це діаметр описаного кола $2R$.' },
+      { q: 'Відомі 2 сторони і кут між ними. Яку теорему беремо?', options: ['Піфагора', 'Косинусів', 'Вієта', 'Фалеса'], correct: 1, explanation: 'Теорема косинусів одразу знаходить третю сторону.' },
+      { q: 'Який знак перед $2ab\cos\gamma$ у теоремі косинусів?', options: ['$+$', '$-$', '$\cdot$', '$:$'], correct: 1, explanation: 'Завжди знак мінус.' }
+    ],
+    flashcards: [
+      { front: 'Теорема косинусів', back: '$$c^2 = a^2 + b^2 - 2ab \cos \gamma$$', hint: 'Піфагор мінус $2ab\cos\gamma$.' },
+      { front: 'Теорема синусів', back: '$$\frac{a}{\sin\alpha} = \frac{b}{\sin\beta} = 2R$$', hint: 'Дорівнює діаметру описаного кола.' }
+    ]
+  }
+];
+
+// State & localStorage
+const STORAGE_KEY = 'mathatlas_progress_v1';
+let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+if (!state.learned) state.learned = {};
+if (!state.quizScores) state.quizScores = {};
+if (!state.fcKnown) state.fcKnown = {};
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+let currentFilter = 'all';
+let currentFcFilter = 'all';
+let fcList = [];
+let fcIdx = 0;
+
+function renderMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false }
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+function updateStats() {
+  const learnedCount = Object.values(state.learned).filter(Boolean).length;
+  const perfectCount = Object.values(state.quizScores).filter(s => s === 4).length;
+  document.getElementById('stat-learned').textContent = learnedCount;
+  document.getElementById('stat-perfect').textContent = perfectCount;
+  document.getElementById('stat-total').textContent = TOPICS.length;
+  document.getElementById('stat-total-quiz').textContent = TOPICS.length;
+  const pct = Math.round((learnedCount / TOPICS.length) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+
+function switchTab(tab) {
+  document.getElementById('tab-cheats').classList.toggle('active', tab === 'cheats');
+  document.getElementById('tab-cards').classList.toggle('active', tab === 'cards');
+  document.getElementById('view-detail').classList.add('hidden');
+  document.getElementById('view-cheats').classList.toggle('hidden', tab !== 'cheats');
+  document.getElementById('view-cards').classList.toggle('hidden', tab !== 'cards');
+  if (tab === 'cards') {
+    buildFcList();
+    renderFlashcard();
+  }
+}
+
+function showMainView() {
+  switchTab('cheats');
+  renderTopicsGrid();
+}
+
+function setFilter(f) {
+  currentFilter = f;
+  document.querySelectorAll('#filter-pills .pill').forEach(p => {
+    p.classList.toggle('active', p.dataset.filter === f);
+  });
+  renderTopicsGrid();
+}
+
+function renderTopicsGrid() {
+  const q = document.getElementById('search-input').value.trim().toLowerCase();
+  const grid = document.getElementById('topics-grid');
+  const filtered = TOPICS.filter(t => {
+    if (currentFilter === 'learned' && !state.learned[t.id]) return false;
+    if (currentFilter === 'nmt' && !t.inNmtSheet) return false;
+    if (['5','6','7','8','9'].includes(currentFilter) && String(t.grade) !== currentFilter) return false;
+    if (!q) return true;
+    return t.title.toLowerCase().includes(q)
+      || t.shortDesc.toLowerCase().includes(q)
+      || t.subject.toLowerCase().includes(q)
+      || t.keywords.some(k => k.toLowerCase().includes(q));
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Нічого не знайдено. Спробуй змінити пошуковий запит або фільтр.</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(t => {
+    const gc = GRADE_COLORS[t.grade];
+    const isLearned = !!state.learned[t.id];
+    const score = state.quizScores[t.id];
+    return `
+      <article class="topic-card" style="--accent:${gc.color};--accent-bg:${gc.bg};" onclick="openTopic('${t.id}')">
+        <div>
+          <div class="card-badges">
+            <span class="badge badge-grade">${t.grade} клас</span>
+            <span class="badge badge-subj">${t.subject}</span>
+            ${t.inNmtSheet ? '<span class="badge badge-nmt">📘 НМТ</span>' : '<span class="badge badge-memo">🧠 Напам’ять</span>'}
+            ${isLearned ? '<span class="badge badge-done">✅ Вивчено</span>' : ''}
+          </div>
+          <h3 style="margin-top:10px;">${t.title}</h3>
+          <p>${t.shortDesc}</p>
+        </div>
+        <div class="card-footer">
+          <span>${score !== undefined ? `Тест: ${score}/4` : '4 питання'}</span>
+          <span>Відкрити →</span>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  updateStats();
+  renderMath();
+}
+
+function openTopic(id) {
+  const t = TOPICS.find(x => x.id === id);
+  if (!t) return;
+  const gc = GRADE_COLORS[t.grade];
+  const isLearned = !!state.learned[t.id];
+
+  const prevLinks = (t.related?.prev || []).map(pid => {
+    const pt = TOPICS.find(x => x.id === pid);
+    return pt ? `<button class="related-btn" onclick="openTopic('${pt.id}')">← ${pt.title} (${pt.grade} кл)</button>` : '';
+  }).join('');
+  const nextLinks = (t.related?.next || []).map(nid => {
+    const nt = TOPICS.find(x => x.id === nid);
+    return nt ? `<button class="related-btn" onclick="openTopic('${nt.id}')">${nt.title} (${nt.grade} кл) →</button>` : '';
+  }).join('');
+
+  const detail = document.getElementById('view-detail');
+  detail.innerHTML = `
+    <button class="back-btn" onclick="showMainView()">← До списку тем</button>
+
+    <div class="detail-hero" style="--accent:${gc.color};--accent-bg:${gc.bg};">
+      <div class="card-badges">
+        <span class="badge badge-grade">${t.grade} клас</span>
+        <span class="badge badge-subj">${t.subject}</span>
+        ${t.inNmtSheet ? '<span class="badge badge-nmt">📘 Є в довіднику НМТ</span>' : '<span class="badge badge-memo">🧠 Вчити напам’ять</span>'}
+      </div>
+      <h1>${t.title}</h1>
+      <p style="color:var(--text-muted);font-size:1rem;">${t.shortDesc}</p>
+      <div class="detail-actions">
+        <button id="btn-mark-learned" class="btn ${isLearned ? 'btn-success' : 'btn-primary'}" onclick="toggleLearned('${t.id}')">
+          ${isLearned ? '✅ Тему вивчено' : 'Позначити як вивчену'}
+        </button>
+        <button class="btn btn-outline" onclick="practiceTopicCards('${t.grade}')">🃏 Тренувати картки ${t.grade} класу</button>
+      </div>
+    </div>
+
+    <div class="block keywords-box">
+      <div class="block-title">🏷️ 1. Ключові слова та позначення</div>
+      <div class="keywords-list">
+        ${t.keywords.map(k => `<span class="kw-chip">${k}</span>`).join('')}
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">💡 2. Коротко</div>
+      <p>${t.summary}</p>
+      <div class="analogy-box"><strong>Уяви це так:</strong> ${t.analogy}</div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">📐 3. Структура й формули</div>
+      ${t.formulas.map(f => `<div class="formula-item">${f}</div>`).join('')}
+      ${t.svg ? `<div class="svg-wrap">${t.svg}</div>` : ''}
+    </div>
+
+    <div class="block">
+      <div class="block-title">✍️ 4. Приклади з розв’язанням</div>
+      ${t.examples.map((ex, i) => `
+        <div class="example-card">
+          <div class="example-task">Приклад ${i+1}: ${ex.task}</div>
+          <div>${ex.solution}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="block">
+      <div class="block-title">⚠️ 5. Типові помилки</div>
+      ${t.mistakes.map(m => `
+        <div class="mistake-row">
+          <div class="mistake-wrong"><strong>❌ Неправильно:</strong><br>${m.wrong}</div>
+          <div class="mistake-right"><strong>✅ Правильно:</strong><br>${m.right}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="block">
+      <div class="block-title">🧠 6. Щоб запам’ятати</div>
+      <ul class="tips-list">
+        ${t.tips.map(tip => `<li>${tip}</li>`).join('')}
+      </ul>
+    </div>
+
+    ${(prevLinks || nextLinks) ? `
+    <div class="block">
+      <div class="block-title">🗺️ Зв’язки між темами</div>
+      ${prevLinks ? `<div style="margin-bottom:10px;"><strong style="font-size:0.9rem;color:var(--text-muted);">Що повторити перед цією темою:</strong><div class="related-links">${prevLinks}</div></div>` : ''}
+      ${nextLinks ? `<div><strong style="font-size:0.9rem;color:var(--text-muted);">Де знадобиться далі:</strong><div class="related-links">${nextLinks}</div></div>` : ''}
+    </div>` : ''}
+
+    <div class="block">
+      <div class="block-title">🎯 7. Інтерактивний міні-тест (4 питання)</div>
+      <div class="quiz-grid" id="quiz-grid">
+        ${t.quiz.map((qItem, qi) => `
+          <div class="quiz-card" id="qcard-${qi}">
+            <div class="quiz-q">${qi+1}. ${qItem.q}</div>
+            <div class="quiz-opts">
+              ${qItem.options.map((opt, oi) => `
+                <button class="quiz-opt" onclick="answerQuiz('${t.id}', ${qi}, ${oi})">${opt}</button>
+              `).join('')}
+            </div>
+            <div class="quiz-expl hidden" id="qexpl-${qi}"></div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  document.getElementById('view-cheats').classList.add('hidden');
+  document.getElementById('view-cards').classList.add('hidden');
+  detail.classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window._currentQuizAnswers = {};
+  renderMath();
+}
+
+function toggleLearned(id) {
+  state.learned[id] = !state.learned[id];
+  saveState();
+  const btn = document.getElementById('btn-mark-learned');
+  if (btn) {
+    btn.className = 'btn ' + (state.learned[id] ? 'btn-success' : 'btn-primary');
+    btn.textContent = state.learned[id] ? '✅ Тему вивчено' : 'Позначити як вивчену';
+  }
+  updateStats();
+}
+
+function answerQuiz(topicId, qi, oi) {
+  const t = TOPICS.find(x => x.id === topicId);
+  const qItem = t.quiz[qi];
+  const card = document.getElementById('qcard-' + qi);
+  const buttons = card.querySelectorAll('.quiz-opt');
+  if (buttons[0].disabled) return;
+
+  buttons.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === qItem.correct) btn.classList.add('correct');
+    else if (idx === oi) btn.classList.add('wrong');
+  });
+
+  const expl = document.getElementById('qexpl-' + qi);
+  expl.innerHTML = (oi === qItem.correct ? '<strong>✅ Правильно!</strong> ' : '<strong>❌ Не зовсім.</strong> ') + qItem.explanation;
+  expl.classList.remove('hidden');
+
+  window._currentQuizAnswers[qi] = (oi === qItem.correct);
+  if (Object.keys(window._currentQuizAnswers).length === t.quiz.length) {
+    const score = Object.values(window._currentQuizAnswers).filter(Boolean).length;
+    state.quizScores[topicId] = Math.max(state.quizScores[topicId] || 0, score);
+    if (score === 4) state.learned[topicId] = true;
+    saveState();
+    updateStats();
+  }
+  renderMath();
+}
+
+function practiceTopicCards(grade) {
+  switchTab('cards');
+  setFcFilter(String(grade));
+}
+
+// Flashcards
+function buildFcList() {
+  const all = [];
+  TOPICS.forEach(t => {
+    t.flashcards.forEach((fc, idx) => {
+      all.push({
+        cid: `${t.id}_fc_${idx}`,
+        grade: t.grade,
+        subject: t.subject,
+        topicTitle: t.title,
+        front: fc.front,
+        back: fc.back,
+        hint: fc.hint
+      });
+    });
+  });
+
+  fcList = all.filter(c => {
+    if (currentFcFilter === 'all') return true;
+    if (currentFcFilter === 'review') return !state.fcKnown[c.cid];
+    return String(c.grade) === currentFcFilter;
+  });
+  fcIdx = 0;
+}
+
+function setFcFilter(f) {
+  currentFcFilter = f;
+  document.querySelectorAll('#fc-filters .pill').forEach(p => {
+    p.classList.toggle('active', p.dataset.fc === f);
+  });
+  buildFcList();
+  renderFlashcard();
+}
+
+function shuffleFlashcards() {
+  for (let i = fcList.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fcList[i], fcList[j]] = [fcList[j], fcList[i]];
+  }
+  fcIdx = 0;
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  const container = document.getElementById('fc-container');
+  const totalKnown = Object.values(state.fcKnown).filter(Boolean).length;
+  document.getElementById('fc-known-count').textContent = totalKnown;
+  document.getElementById('fc-total').textContent = fcList.length;
+
+  if (!fcList.length) {
+    document.getElementById('fc-index').textContent = 0;
+    container.innerHTML = `<div class="empty-state">У цій категорії немає карток (усе вивчено або змініть фільтр)!</div>`;
+    return;
+  }
+
+  if (fcIdx >= fcList.length) fcIdx = 0;
+  const c = fcList[fcIdx];
+  const gc = GRADE_COLORS[c.grade];
+  document.getElementById('fc-index').textContent = fcIdx + 1;
+
+  container.innerHTML = `
+    <div class="fc-stage">
+      <div class="fc-card" id="active-fc" onclick="this.classList.toggle('flipped')">
+        <div class="fc-face">
+          <div class="card-badges">
+            <span class="badge" style="background:${gc.bg};color:${gc.color};">${c.grade} клас • ${c.subject}</span>
+          </div>
+          <h2 style="font-size:1.3rem;">${c.front}</h2>
+          <p style="font-size:0.85rem;color:var(--text-muted);">Натисни на картку, щоб перевернути ↻</p>
+        </div>
+        <div class="fc-face fc-back">
+          <div style="font-size:1.25rem;width:100%;">${c.back}</div>
+          <p style="font-size:0.9rem;color:var(--text-muted);background:#fff;padding:8px 14px;border-radius:8px;border:1px solid var(--border);">💡 ${c.hint}</p>
+        </div>
+      </div>
+    </div>
+    <div class="fc-actions">
+      <button class="btn btn-outline" onclick="rateCard('${c.cid}', false)">🔄 Ще вчу</button>
+      <button class="btn btn-success" onclick="rateCard('${c.cid}', true)">✅ Знаю!</button>
+    </div>
+  `;
+  renderMath();
+}
+
+function rateCard(cid, known) {
+  state.fcKnown[cid] = known;
+  saveState();
+  fcIdx = (fcIdx + 1) % fcList.length;
+  if (currentFcFilter === 'review' && known) {
+    buildFcList();
+  }
+  renderFlashcard();
+}
+
+// Init
+renderTopicsGrid();
+</script>
+</body>
+</html>
