@@ -133,7 +133,7 @@ export function renderTopicDetail(id) {
       <p style="color:var(--text-muted);font-size:1rem;">${t.shortDesc}</p>
       <div class="detail-actions">
         <button id="btn-mark-learned" class="${learnedBtn.className}" data-action="toggle-learned" data-id="${t.id}">${learnedBtn.text}</button>
-        <button class="btn btn-outline" data-action="practice-cards" data-grade="${t.grade}">🃏 Тренувати картки ${t.grade} класу</button>
+        <button class="btn btn-outline" data-action="practice-cards" data-grade="${t.grade}">🃏 Картки ${t.grade} класу</button>
       </div>
     </div>
 
