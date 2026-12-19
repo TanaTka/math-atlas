@@ -5,6 +5,7 @@
 //   #g8-roots             — сторінка теми, вкладка «Теорія» (id теми)
 //   #g7-systems-practice  — вкладка «Тренування» теми (якщо для теми є база завдань)
 //   #cards                — картки з формулами
+//   #progress             — сторінка «Мій прогрес» і резервна копія
 import { renderTopicsGrid, renderTopicDetail, answerQuiz, updateStats, learnedButtonHtml } from './renderers.js';
 import { getTopic, TOPICS } from './data/index.js';
 import { toggleLearned } from './storage.js';
@@ -14,13 +15,18 @@ import {
   startPractice, stopPractice, focusPractice, newPracticeSet, toggleTimer,
   answerChoice, checkInput, giveUp, finishSetEarly, creditTopic
 } from './practice.js';
+import { renderProgressPage, focusProgress } from './progress.js';
+import {
+  setOnProgressReplaced, onSaveFromProgress, pickBackupFile, confirmRestore, cancelRestore,
+  undoLastRestore, renderBackupReminder, onSaveFromReminder, snoozeReminder, dismissReminder
+} from './backup.js';
 
 const $ = id => document.getElementById(id);
 const BASE_TITLE = document.title;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 let currentFilter = 'all';
-let currentView = null;     // 'list' | 'topic' | 'cards'
+let currentView = null;     // 'list' | 'topic' | 'cards' | 'progress'
 let listScrollY = 0;        // позиція прокрутки списку, щоб повернутися на те саме місце
 let lastOpenedTopic = null; // щоб повернути фокус на картку, з якої відкрили тему
 let renderedTopic = null;   // тема, сторінка якої зараз намальована (щоб не перемальовувати при зміні вкладки)
@@ -30,6 +36,7 @@ let renderedTopic = null;   // тема, сторінка якої зараз н
 function currentRoute() {
   const hash = decodeURIComponent(location.hash.slice(1));
   if (hash === 'cards') return { view: 'cards' };
+  if (hash === 'progress') return { view: 'progress' };
   if (hash.endsWith('-practice')) {
     const id = hash.slice(0, -'-practice'.length);
     if (getTopic(id) && hasPractice(id)) return { view: 'topic', id, tab: 'practice' };
@@ -44,7 +51,7 @@ function navigate(hash) {
 }
 
 function setActiveTab(tab) {
-  for (const [id, name] of [['tab-cheats', 'cheats'], ['tab-cards', 'cards']]) {
+  for (const [id, name] of [['tab-cheats', 'cheats'], ['tab-cards', 'cards'], ['tab-progress', 'progress']]) {
     const el = $(id);
     el.classList.toggle('active', tab === name);
     if (tab === name) el.setAttribute('aria-current', 'page');
@@ -56,6 +63,7 @@ function showSection(name) {
   $('view-cheats').classList.toggle('hidden', name !== 'list');
   $('view-detail').classList.toggle('hidden', name !== 'topic');
   $('view-cards').classList.toggle('hidden', name !== 'cards');
+  $('view-progress').classList.toggle('hidden', name !== 'progress');
 }
 
 function route() {
@@ -98,12 +106,18 @@ function route() {
     document.title = `Картки — MathAtlas`;
     openTrainer();
     if (from !== null) focusCard();
+  } else if (r.view === 'progress') {
+    setActiveTab('progress');
+    showSection('progress');
+    document.title = `Мій прогрес — MathAtlas`;
+    if (from !== 'progress') window.scrollTo(0, 0);
+    renderProgressPage().then(() => { if (from !== null && currentView === 'progress') focusProgress(); });
   } else {
     setActiveTab('cheats');
     showSection('list');
     document.title = BASE_TITLE;
     refreshGrid();
-    if (from === 'topic' || from === 'cards') {
+    if (from === 'topic' || from === 'cards' || from === 'progress') {
       window.scrollTo(0, listScrollY);
       const card = lastOpenedTopic && document.querySelector(`.topic-link[href="#${lastOpenedTopic}"]`);
       card?.focus({ preventScroll: true });
@@ -131,6 +145,7 @@ function showTopicTab(id, tab) {
 
 function refreshGrid() {
   renderTopicsGrid(currentFilter, $('search-input').value);
+  renderBackupReminder();
 }
 
 function setFilter(filter) {
@@ -161,14 +176,29 @@ function practiceCards(grade) {
   navigate('cards');
 }
 
+// Після відновлення з файлу (або скасування) перемальовуємо сторінку прогресу та лічильники.
+setOnProgressReplaced(() => {
+  updateStats();
+  return currentView === 'progress' ? renderProgressPage() : undefined;
+});
+
 // Одна делегована обробка кліків замість inline onclick (у модулях функції не глобальні).
 // Переходи між сторінками — звичайні посилання <a href="#...">, їм обробник не потрібен.
 const actions = {
   'home': () => navigate(''),
-  'tab': el => navigate(el.dataset.tab === 'cards' ? 'cards' : ''),
+  'tab': el => navigate({ cards: 'cards', progress: 'progress' }[el.dataset.tab] ?? ''),
   'filter': el => setFilter(el.dataset.filter),
   'toggle-learned': el => onToggleLearned(el.dataset.id),
   'practice-cards': el => practiceCards(el.dataset.grade),
+  'cards-review': () => practiceCards('review'),
+  'backup-save': () => onSaveFromProgress(),
+  'backup-restore': () => pickBackupFile(),
+  'restore-confirm': () => confirmRestore(),
+  'restore-cancel': () => cancelRestore(),
+  'restore-undo': () => undoLastRestore(),
+  'backup-save-reminder': () => onSaveFromReminder(),
+  'backup-snooze': () => snoozeReminder(),
+  'backup-dismiss': () => dismissReminder(),
   'answer': el => answerQuiz(el.dataset.id, Number(el.dataset.q), Number(el.dataset.o)),
   'fc-filter': el => setFcFilter(el.dataset.fc),
   'fc-shuffle': () => shuffleFlashcards(),
@@ -216,7 +246,7 @@ document.addEventListener('keydown', e => {
       refreshGrid();
     } else if (e.target.classList?.contains('task-input')) {
       e.target.blur(); // у полі відповіді Esc лише знімає фокус, щоб не загубити набір завдань
-    } else if (currentView === 'topic') {
+    } else if (currentView === 'topic' || currentView === 'progress') {
       navigate('');
     }
     return;

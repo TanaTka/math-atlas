@@ -579,3 +579,196 @@ html { scroll-padding-top: calc(var(--header-h, 80px) + 8px); }
   gap: 8px 14px;
   margin-top: 16px;
 }
+
+/* ---------- Мій прогрес ---------- */
+.btn-small { min-height: 40px; padding: 8px 14px; font-size: 0.88rem; }
+.progress-link {
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.progress-link:hover { text-decoration: underline; }
+
+.progress-hero { margin: 22px 0 14px; }
+.progress-hero h1 { font-size: 1.7rem; }
+.progress-empty { margin-bottom: 18px; }
+
+.stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+@media (min-width: 768px) {
+  .stat-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.stat-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+  min-width: 0;
+}
+.stat-value { font-size: 1.6rem; font-weight: 800; line-height: 1.2; color: var(--text); }
+.stat-value small { font-size: 0.95rem; font-weight: 600; color: var(--text-muted); }
+.stat-label { font-weight: 600; font-size: 0.92rem; }
+.stat-note { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+
+.weak-list, .practice-rows, .topic-status-list, .seg-legend { list-style: none; padding: 0; margin: 0; }
+.weak-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.weak-list li:first-child { border-top: none; padding-top: 0; }
+.weak-list li > div { flex: 1 1 240px; min-width: 0; }
+
+.practice-rows { display: grid; gap: 16px; }
+.practice-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.practice-row-head a { color: var(--text); }
+.practice-row-grade {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent, var(--text-muted));
+  white-space: nowrap;
+}
+.practice-row-meta { font-size: 0.86rem; color: var(--text-muted); margin-top: 4px; }
+
+/* Смуга результатів: самостійно / з кількох спроб / з підказкою / не розв'язано + позначка порогу 80% */
+.segbar {
+  position: relative;
+  display: flex;
+  height: 12px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+.seg { display: block; height: 100%; }
+.seg-solo { background: var(--success); }
+.seg-retry { background: #60a5fa; }
+.seg-helped { background: var(--warning); }
+.seg-unsolved { background: var(--error); }
+.seg-mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--text);
+}
+.seg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+.seg-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.seg-legend .seg { width: 12px; height: 12px; border-radius: 3px; }
+.seg-mark-sample { width: 2px; height: 12px; background: var(--text); display: inline-block; }
+
+.grade-groups { display: grid; gap: 16px; }
+@media (min-width: 768px) {
+  .grade-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .grade-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.grade-group { border-top: 4px solid var(--accent); padding-top: 8px; min-width: 0; }
+.grade-head { display: flex; justify-content: space-between; font-size: 1rem; margin-bottom: 4px; }
+.grade-count { color: var(--text-muted); font-weight: 600; font-size: 0.9rem; }
+.topic-status-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+}
+.topic-status-list a { color: var(--text); min-width: 0; }
+.status-chip {
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--warning-bg);
+  color: #92400e;
+  white-space: nowrap;
+}
+.status-done { background: var(--success-bg); color: #166534; }
+.status-none { background: var(--bg); color: var(--text-muted); }
+
+.legend summary { cursor: pointer; margin-bottom: 0; min-height: 44px; }
+.legend[open] summary { margin-bottom: 12px; }
+.legend dl { display: grid; gap: 8px; margin-bottom: 10px; }
+.legend dt { font-weight: 700; }
+.legend dd { margin: 0 0 4px; color: var(--text-muted); font-size: 0.92rem; }
+
+/* ---------- Резервна копія ---------- */
+.backup-status { margin: 10px 0; font-size: 0.95rem; }
+.backup-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.backup-msg {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--bg);
+  font-size: 0.95rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.backup-msg-ok { background: var(--success-bg); }
+.backup-msg-error { background: var(--error-bg); }
+.restore-panel {
+  margin-top: 14px;
+  padding: 16px;
+  border: 2px solid var(--warning);
+  border-radius: var(--radius);
+  background: #fffbeb;
+}
+.restore-panel h3 { font-size: 1.05rem; margin-bottom: 10px; }
+.restore-compare { display: grid; gap: 8px; margin-bottom: 10px; }
+.restore-compare dt { font-weight: 700; font-size: 0.9rem; }
+.restore-compare dd { margin: 0; font-size: 0.92rem; }
+.restore-warning { font-size: 0.92rem; margin: 8px 0; }
+
+.backup-reminder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin: -8px 0 20px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px dashed var(--primary);
+  font-size: 0.92rem;
+}
+.reminder-text { flex: 1 1 260px; }
+.reminder-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Три вкладки в шапці на вузькому телефоні: рівні частини на всю ширину */
+@media (max-width: 480px) {
+  .nav-tabs { width: 100%; }
+  .nav-tab { flex: 1; padding: 10px 6px; font-size: 0.86rem; }
+}

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "MathAtlas — інтерактивні шпаргалки й тренажер з математики (5–9 класи НУШ)",
+  "description": "MathAtlas — інтерактивні шпаргалки, картки й тренування з математики (5–9 класи НУШ)",
   "scripts": {
     "start": "node scripts/serve.mjs",
     "check": "node scripts/check-content.mjs"

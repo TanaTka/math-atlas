@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MathAtlas — Карта правил і формул з математики (5–9 класи НУШ)</title>
-  <meta name="claude:search" content="Інтерактивні шпаргалки з математики, алгебри та геометрії для 5–9 класів: картки тем із формулами, прикладами, типовими помилками й міні-тестами. Є пошук, фільтри за класами, картки з формулами, що перевертаються, і тренування з випадковими завданнями та таймером. Світлий інтерфейс із кольоровими акцентами для кожного класу.">
+  <meta name="claude:search" content="Інтерактивні шпаргалки з математики, алгебри та геометрії для 5–9 класів: картки тем із формулами, прикладами, типовими помилками й міні-тестами. Є пошук, фільтри за класами, картки з формулами, що перевертаються, тренування з випадковими завданнями та таймером, сторінка «Мій прогрес» і резервна копія прогресу у файл. Світлий інтерфейс із кольоровими акцентами для кожного класу.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,6 +29,7 @@
     <nav class="nav-tabs" aria-label="Розділи">
       <button id="tab-cheats" class="nav-tab active" aria-current="page" data-action="tab" data-tab="cheats">📚 Шпаргалки</button>
       <button id="tab-cards" class="nav-tab" data-action="tab" data-tab="cards">🃏 Картки</button>
+      <button id="tab-progress" class="nav-tab" data-action="tab" data-tab="progress">📈 Прогрес</button>
     </nav>
   </div>
 </header>
@@ -44,7 +45,10 @@
       <div class="progress-bar-wrap">
         <div id="progress-fill" class="progress-bar-fill" style="width:0%"></div>
       </div>
+      <a class="progress-link" href="#progress">Мій прогрес →</a>
     </div>
+
+    <div id="backup-reminder" class="backup-reminder hidden" role="status"></div>
 
     <div class="controls">
       <div class="search-box">
@@ -70,6 +74,9 @@
 
   <!-- Topic Detail View -->
   <section id="view-detail" class="hidden"></section>
+
+  <!-- My Progress View -->
+  <section id="view-progress" class="hidden"></section>
 
   <!-- Flashcards Trainer View -->
   <section id="view-cards" class="hidden">
