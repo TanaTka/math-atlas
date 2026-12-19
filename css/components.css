@@ -365,3 +365,66 @@
   border: 1px dashed var(--border);
   color: var(--text-muted);
 }
+
+/* ---------- Навігація з клавіатури та доступність ---------- */
+
+/* Видимий фокус для клавіатури (мишка його не вмикає) */
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+/* Заголовок теми і пояснення тесту отримують фокус програмно: рамка там не потрібна */
+[tabindex="-1"]:focus { outline: none; }
+
+/* Уся картка теми клікабельна через розтягнуте посилання в заголовку */
+.topic-link {
+  color: inherit;
+  text-decoration: none;
+}
+.topic-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.topic-link:focus-visible { outline: none; }
+.topic-card:has(.topic-link:focus-visible) {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Зв'язки між темами тепер посилання, а не кнопки */
+a.related-btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* Підказка клавіш у тренажері */
+.fc-keys {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: -6px 0 14px;
+}
+kbd {
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--surface);
+}
+@media (hover: none) {
+  .fc-keys { display: none; } /* на сенсорних екранах клавіатури немає */
+}
+
+/* Менше руху для тих, хто вимкнув анімації в системі */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

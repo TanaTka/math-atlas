@@ -22,12 +22,12 @@
 
 <header>
   <div class="header-inner">
-    <div class="logo" data-action="home">
+    <a class="logo" href="#" aria-label="MathAtlas — до списку тем">
       <div class="logo-badge">∑</div>
       <div>MathAtlas <span style="font-size:0.75rem;font-weight:600;color:var(--text-muted);display:block;line-height:1;">НУШ • 5–9 класи + НМТ</span></div>
-    </div>
-    <nav class="nav-tabs">
-      <button id="tab-cheats" class="nav-tab active" data-action="tab" data-tab="cheats">📚 Шпаргалки</button>
+    </a>
+    <nav class="nav-tabs" aria-label="Розділи">
+      <button id="tab-cheats" class="nav-tab active" aria-current="page" data-action="tab" data-tab="cheats">📚 Шпаргалки</button>
       <button id="tab-cards" class="nav-tab" data-action="tab" data-tab="cards">🃏 Тренажер формул</button>
     </nav>
   </div>
@@ -48,22 +48,22 @@
 
     <div class="controls">
       <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input id="search-input" type="text" placeholder="Пошук за назвою теми, терміном чи формулою...">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search-input" type="text" placeholder="Пошук за назвою теми, терміном чи формулою..." aria-label="Пошук тем" aria-keyshortcuts="/">
       </div>
-      <div class="filter-pills" id="filter-pills">
-        <button class="pill active" data-filter="all" data-action="filter">Усі теми</button>
-        <button class="pill" data-filter="5" data-action="filter">5 клас</button>
-        <button class="pill" data-filter="6" data-action="filter">6 клас</button>
-        <button class="pill" data-filter="7" data-action="filter">7 клас</button>
-        <button class="pill" data-filter="8" data-action="filter">8 клас</button>
-        <button class="pill" data-filter="9" data-action="filter">9 клас</button>
-        <button class="pill" data-filter="nmt" data-action="filter">📘 Є в довіднику НМТ</button>
-        <button class="pill" data-filter="learned" data-action="filter">✅ Вивчені</button>
+      <div class="filter-pills" id="filter-pills" role="group" aria-label="Фільтр тем">
+        <button class="pill active" aria-pressed="true" data-filter="all" data-action="filter">Усі теми</button>
+        <button class="pill" aria-pressed="false" data-filter="5" data-action="filter">5 клас</button>
+        <button class="pill" aria-pressed="false" data-filter="6" data-action="filter">6 клас</button>
+        <button class="pill" aria-pressed="false" data-filter="7" data-action="filter">7 клас</button>
+        <button class="pill" aria-pressed="false" data-filter="8" data-action="filter">8 клас</button>
+        <button class="pill" aria-pressed="false" data-filter="9" data-action="filter">9 клас</button>
+        <button class="pill" aria-pressed="false" data-filter="nmt" data-action="filter">📘 Є в довіднику НМТ</button>
+        <button class="pill" aria-pressed="false" data-filter="learned" data-action="filter">✅ Вивчені</button>
       </div>
     </div>
 
-    <div id="topics-grid" class="topics-grid"></div>
+    <div id="topics-grid" class="topics-grid" aria-live="polite"></div>
   </section>
 
   <!-- Topic Detail View -->
@@ -82,14 +82,14 @@
     </div>
 
     <div class="fc-controls">
-      <div class="filter-pills" id="fc-filters">
-        <button class="pill active" data-fc="all" data-action="fc-filter">Усі</button>
-        <button class="pill" data-fc="5" data-action="fc-filter">5 кл</button>
-        <button class="pill" data-fc="6" data-action="fc-filter">6 кл</button>
-        <button class="pill" data-fc="7" data-action="fc-filter">7 кл</button>
-        <button class="pill" data-fc="8" data-action="fc-filter">8 кл</button>
-        <button class="pill" data-fc="9" data-action="fc-filter">9 кл</button>
-        <button class="pill" data-fc="review" data-action="fc-filter">🔄 На повторення</button>
+      <div class="filter-pills" id="fc-filters" role="group" aria-label="Фільтр карток">
+        <button class="pill active" aria-pressed="true" data-fc="all" data-action="fc-filter">Усі</button>
+        <button class="pill" aria-pressed="false" data-fc="5" data-action="fc-filter">5 кл</button>
+        <button class="pill" aria-pressed="false" data-fc="6" data-action="fc-filter">6 кл</button>
+        <button class="pill" aria-pressed="false" data-fc="7" data-action="fc-filter">7 кл</button>
+        <button class="pill" aria-pressed="false" data-fc="8" data-action="fc-filter">8 кл</button>
+        <button class="pill" aria-pressed="false" data-fc="9" data-action="fc-filter">9 кл</button>
+        <button class="pill" aria-pressed="false" data-fc="review" data-action="fc-filter">🔄 На повторення</button>
       </div>
     </div>
 

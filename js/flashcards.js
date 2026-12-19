@@ -30,11 +30,14 @@ function buildList() {
   idx = 0;
 }
 
-export function setFcFilter(filter) {
+export function setFcFilter(filter, { render = true } = {}) {
   currentFilter = filter;
   document.querySelectorAll('#fc-filters .pill').forEach(p => {
-    p.classList.toggle('active', p.dataset.fc === filter);
+    const on = p.dataset.fc === filter;
+    p.classList.toggle('active', on);
+    p.setAttribute('aria-pressed', String(on));
   });
+  if (!render) return;
   buildList();
   renderFlashcard();
 }
@@ -72,20 +75,22 @@ export function renderFlashcard() {
 
   container.innerHTML = `
     <div class="fc-stage">
-      <div class="fc-card" id="active-fc" data-action="fc-flip">
-        <div class="fc-face">
+      <div class="fc-card" id="active-fc" data-action="fc-flip" data-cid="${c.cid}"
+           role="button" tabindex="0" aria-pressed="false" aria-describedby="fc-keys">
+        <div class="fc-face" id="fc-front">
           <div class="card-badges">
             <span class="badge" style="background:${gc.bg};color:${gc.color};">${c.grade} клас • ${c.subject}</span>
           </div>
           <h2 style="font-size:1.3rem;">${c.front}</h2>
           <p style="font-size:0.85rem;color:var(--text-muted);">Натисни на картку, щоб перевернути ↻</p>
         </div>
-        <div class="fc-face fc-back">
+        <div class="fc-face fc-back" id="fc-back" aria-hidden="true">
           <div style="font-size:1.25rem;width:100%;">${c.back}</div>
           <p style="font-size:0.9rem;color:var(--text-muted);background:#fff;padding:8px 14px;border-radius:8px;border:1px solid var(--border);">💡 ${c.hint}</p>
         </div>
       </div>
     </div>
+    <p class="fc-keys" id="fc-keys">Клавіатура: <kbd>Enter</kbd> — перевернути, <kbd>←</kbd> — ще вчу, <kbd>→</kbd> — знаю</p>
     <div class="fc-actions">
       <button class="btn btn-outline" data-action="fc-rate" data-cid="${c.cid}" data-known="false">🔄 Ще вчу</button>
       <button class="btn btn-success" data-action="fc-rate" data-cid="${c.cid}" data-known="true">✅ Знаю!</button>
@@ -94,9 +99,29 @@ export function renderFlashcard() {
   renderMath(container);
 }
 
+export function flipCard() {
+  const card = $('active-fc');
+  if (!card) return;
+  const flipped = card.classList.toggle('flipped');
+  card.setAttribute('aria-pressed', String(flipped));
+  // Невидимий бік не має читатися програмами екранного читання.
+  $('fc-front').setAttribute('aria-hidden', String(flipped));
+  $('fc-back').setAttribute('aria-hidden', String(!flipped));
+}
+
+/** Ставить фокус на поточну картку, якщо вона є. */
+export function focusCard() {
+  const card = $('active-fc');
+  if (card) card.focus({ preventScroll: true });
+}
+
 export function rateCard(cid, known) {
+  if (!list.length) return;
   setCardKnown(cid, known);
   idx = (idx + 1) % list.length;
   if (currentFilter === 'review' && known) buildList();
+  // Після перемальовування кнопка, на якій був фокус, зникає: переводимо фокус на нову картку.
+  const hadFocus = $('fc-container').contains(document.activeElement);
   renderFlashcard();
+  if (hadFocus) focusCard();
 }

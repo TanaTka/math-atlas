@@ -58,7 +58,7 @@ export function renderTopicsGrid(filter, query) {
     const gc = GRADE_COLORS[t.grade];
     const score = state.quizScores[t.id];
     return `
-      <article class="topic-card" style="--accent:${gc.color};--accent-bg:${gc.bg};" data-action="open-topic" data-id="${t.id}">
+      <article class="topic-card" style="--accent:${gc.color};--accent-bg:${gc.bg};">
         <div>
           <div class="card-badges">
             <span class="badge badge-grade">${t.grade} клас</span>
@@ -66,12 +66,12 @@ export function renderTopicsGrid(filter, query) {
             ${t.inNmtSheet ? '<span class="badge badge-nmt">📘 НМТ</span>' : '<span class="badge badge-memo">🧠 Напам’ять</span>'}
             ${isLearned(t.id) ? '<span class="badge badge-done">✅ Вивчено</span>' : ''}
           </div>
-          <h3 style="margin-top:10px;">${t.title}</h3>
+          <h3 style="margin-top:10px;"><a class="topic-link" href="#${t.id}">${t.title}</a></h3>
           <p>${t.shortDesc}</p>
         </div>
         <div class="card-footer">
           <span>${score !== undefined ? `Тест: ${score}/${t.quiz.length}` : `${t.quiz.length} ${questionsWord(t.quiz.length)}`}</span>
-          <span>Відкрити →</span>
+          <span aria-hidden="true">Відкрити →</span>
         </div>
       </article>
     `;
@@ -95,7 +95,7 @@ function relatedButtons(ids, direction) {
     const label = direction === 'prev'
       ? `← ${rt.title} (${rt.grade} кл)`
       : `${rt.title} (${rt.grade} кл) →`;
-    return `<button class="related-btn" data-action="open-topic" data-id="${rt.id}">${label}</button>`;
+    return `<a class="related-btn" href="#${rt.id}">${label}</a>`;
   }).join('');
 }
 
@@ -128,7 +128,7 @@ export function renderTopicDetail(id) {
         <span class="badge badge-subj">${t.subject}</span>
         ${t.inNmtSheet ? '<span class="badge badge-nmt">📘 Є в довіднику НМТ</span>' : '<span class="badge badge-memo">🧠 Вчити напам’ять</span>'}
       </div>
-      <h1>${t.title}</h1>
+      <h1 id="topic-title" tabindex="-1">${t.title}</h1>
       <p style="color:var(--text-muted);font-size:1rem;">${t.shortDesc}</p>
       <div class="detail-actions">
         <button id="btn-mark-learned" class="${learnedBtn.className}" data-action="toggle-learned" data-id="${t.id}">${learnedBtn.text}</button>
@@ -200,7 +200,7 @@ export function renderTopicDetail(id) {
                 <button class="quiz-opt" data-action="answer" data-id="${t.id}" data-q="${qi}" data-o="${oi}">${opt}</button>
               `).join('')}
             </div>
-            <div class="quiz-expl hidden" id="qexpl-${qi}"></div>
+            <div class="quiz-expl hidden" id="qexpl-${qi}" tabindex="-1"></div>
           </div>
         `).join('')}
       </div>
@@ -231,6 +231,9 @@ export function answerQuiz(topicId, qi, oi) {
   expl.innerHTML = (isCorrect ? '<strong>✅ Правильно!</strong> ' : '<strong>❌ Не зовсім.</strong> ') + qItem.explanation;
   expl.classList.remove('hidden');
   renderMath(expl);
+  // Натиснута кнопка стає disabled і втрачає фокус: переводимо його на пояснення,
+  // щоб наступний Tab вів до наступного питання, а не на початок сторінки.
+  expl.focus({ preventScroll: true });
 
   currentQuiz.answers[qi] = isCorrect;
   if (Object.keys(currentQuiz.answers).length === t.quiz.length) {
