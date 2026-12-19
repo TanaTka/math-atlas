@@ -5,7 +5,7 @@
 //   #g8-roots    — сторінка теми (id теми)
 //   #cards       — тренажер формул
 import { renderTopicsGrid, renderTopicDetail, answerQuiz, updateStats, learnedButtonHtml } from './renderers.js';
-import { getTopic } from './data/index.js';
+import { getTopic, TOPICS } from './data/index.js';
 import { toggleLearned } from './storage.js';
 import { openTrainer, setFcFilter, shuffleFlashcards, rateCard, flipCard, focusCard } from './flashcards.js';
 
@@ -172,6 +172,13 @@ document.addEventListener('keydown', e => {
     if (currentView !== 'list') navigate('');
     $('search-input').focus();
   }
+});
+
+// Ховаємо фільтри класів, для яких ще немає тем (з'являться самі, щойно теми додадуться).
+const gradesWithTopics = new Set(TOPICS.map(t => String(t.grade)));
+document.querySelectorAll('[data-filter], [data-fc]').forEach(p => {
+  const g = p.dataset.filter ?? p.dataset.fc;
+  if (/^\d+$/.test(g) && !gradesWithTopics.has(g)) p.hidden = true;
 });
 
 $('search-input').addEventListener('input', refreshGrid);
