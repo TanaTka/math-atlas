@@ -13,7 +13,7 @@ function load() {
     learned: saved.learned || {},
     quizScores: saved.quizScores || {},
     fcKnown: saved.fcKnown || {},
-    practice: saved.practice || {}, // { [topicId]: { seen: { [taskId]: 'ok'|'wrong' }, sets: [...] } }
+    practice: saved.practice || {}, // { [topicId]: { seen: { [taskId]: результат }, sets: [...] } }
     prefs: saved.prefs || {}        // налаштування учня, напр. { timerVisible: true }
   };
 }
@@ -65,8 +65,26 @@ function practiceEntry(topicId) {
   return state.practice[topicId];
 }
 
-export function recordTaskResult(topicId, taskId, ok) {
-  practiceEntry(topicId).seen[taskId] = ok ? 'ok' : 'wrong';
+/**
+ * Результат останньої спроби завдання:
+ *   'solo'     — правильно з першої спроби, без розв'язку (самостійно);
+ *   'retry'    — правильно після помилки, без розв'язку;
+ *   'helped'   — правильно після перегляду розв'язку;
+ *   'unsolved' — набір завершено без правильної відповіді.
+ * Старі значення пілота ('ok'/'wrong') читаються як 'solo'/'unsolved' (див. taskOutcome).
+ */
+export function recordTaskResult(topicId, taskId, outcome) {
+  practiceEntry(topicId).seen[taskId] = outcome;
+  save();
+}
+
+export function taskOutcome(stats, taskId) {
+  const v = stats.seen[taskId];
+  return v === 'ok' ? 'solo' : v === 'wrong' ? 'unsolved' : v;
+}
+
+export function setLearned(topicId, learned) {
+  state.learned[topicId] = learned;
   save();
 }
 

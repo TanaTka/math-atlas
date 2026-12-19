@@ -546,3 +546,36 @@ kbd {
 /* Прокрутка до елементів (scrollIntoView) не ховає їх під липкою шапкою.
    --header-h оновлює js/app.js відповідно до реальної висоти шапки. */
 html { scroll-padding-top: calc(var(--header-h, 80px) + 8px); }
+
+/* ---------- Тренування: спроби, підказки, зарахування теми ---------- */
+.task-card.is-assisted { border-color: var(--warning); }
+.mastery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.mastery-text { flex: 1 1 260px; font-size: 0.95rem; }
+.mastery .progress-bar-wrap { flex: 1 1 200px; min-width: 160px; }
+.mastery-done { font-weight: 700; color: var(--success); }
+.practice-summary .mastery { margin: 12px 0 0; }
+.outcome-list {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+.practice-finish {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 16px;
+}

@@ -10,7 +10,10 @@ import { getTopic, TOPICS } from './data/index.js';
 import { toggleLearned } from './storage.js';
 import { openTrainer, setFcFilter, shuffleFlashcards, rateCard, flipCard, focusCard } from './flashcards.js';
 import { hasPractice } from './data/tasks/index.js';
-import { startPractice, stopPractice, focusPractice, newPracticeSet, toggleTimer, answerChoice, checkInput, giveUp } from './practice.js';
+import {
+  startPractice, stopPractice, focusPractice, newPracticeSet, toggleTimer,
+  answerChoice, checkInput, giveUp, finishSetEarly, creditTopic
+} from './practice.js';
 
 const $ = id => document.getElementById(id);
 const BASE_TITLE = document.title;
@@ -175,6 +178,8 @@ const actions = {
   'task-check': el => checkInput(Number(el.dataset.i)),
   'task-giveup': el => giveUp(Number(el.dataset.i)),
   'practice-new': () => newPracticeSet(),
+  'practice-finish': () => finishSetEarly(),
+  'practice-credit': () => creditTopic(),
   'timer-toggle': () => toggleTimer()
 };
 
