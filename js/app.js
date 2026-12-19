@@ -4,7 +4,7 @@
 //   (порожньо)            — список тем
 //   #g8-roots             — сторінка теми, вкладка «Теорія» (id теми)
 //   #g7-systems-practice  — вкладка «Тренування» теми (якщо для теми є база завдань)
-//   #cards       — тренажер формул
+//   #cards                — картки з формулами
 import { renderTopicsGrid, renderTopicDetail, answerQuiz, updateStats, learnedButtonHtml } from './renderers.js';
 import { getTopic, TOPICS } from './data/index.js';
 import { toggleLearned } from './storage.js';
@@ -92,7 +92,7 @@ function route() {
   } else if (r.view === 'cards') {
     setActiveTab('cards');
     showSection('cards');
-    document.title = `Тренажер формул — MathAtlas`;
+    document.title = `Картки — MathAtlas`;
     openTrainer();
     if (from !== null) focusCard();
   } else {

@@ -1,4 +1,4 @@
-// 3D-тренажер формул: список карток, фільтри, перемішування, оцінка «Ще вчу» / «Знаю!».
+// Картки з формулами (3D-флешкартки): список карток, фільтри, перемішування, оцінка «Ще вчу» / «Знаю!».
 import { TOPICS, GRADES, GRADE_COLORS } from './data/index.js';
 import { state, isCardKnown, setCardKnown } from './storage.js';
 import { renderMath } from './renderers.js';
