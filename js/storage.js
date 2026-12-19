@@ -12,7 +12,9 @@ function load() {
   return {
     learned: saved.learned || {},
     quizScores: saved.quizScores || {},
-    fcKnown: saved.fcKnown || {}
+    fcKnown: saved.fcKnown || {},
+    practice: saved.practice || {}, // { [topicId]: { seen: { [taskId]: 'ok'|'wrong' }, sets: [...] } }
+    prefs: saved.prefs || {}        // налаштування учня, напр. { timerVisible: true }
   };
 }
 
@@ -50,4 +52,36 @@ export function setCardKnown(cardId, known) {
 
 export function isCardKnown(cardId) {
   return !!state.fcKnown[cardId];
+}
+
+// ---------- Тренування ----------
+
+export function getPracticeStats(topicId) {
+  return state.practice[topicId] || { seen: {}, sets: [] };
+}
+
+function practiceEntry(topicId) {
+  if (!state.practice[topicId]) state.practice[topicId] = { seen: {}, sets: [] };
+  return state.practice[topicId];
+}
+
+export function recordTaskResult(topicId, taskId, ok) {
+  practiceEntry(topicId).seen[taskId] = ok ? 'ok' : 'wrong';
+  save();
+}
+
+/** Зберігає підсумок набору; тримаємо лише останні 20 спроб. */
+export function recordPracticeSet(topicId, result) {
+  const entry = practiceEntry(topicId);
+  entry.sets = [...entry.sets, result].slice(-20);
+  save();
+}
+
+export function getPref(key, fallback) {
+  return key in state.prefs ? state.prefs[key] : fallback;
+}
+
+export function setPref(key, value) {
+  state.prefs[key] = value;
+  save();
 }

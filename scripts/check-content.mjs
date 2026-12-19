@@ -1,6 +1,7 @@
 // Перевірка навчального контенту: структура тем і коректність усіх формул KaTeX.
 // Запуск: npm run check (потрібен npm install для пакета katex).
 import { TOPICS } from '../js/data/index.js';
+import { TASK_BANKS } from '../js/data/tasks/index.js';
 
 // KaTeX потрібен для повної перевірки формул. Без нього (до npm install) виконуються
 // лише перевірки структури, керувальних символів і LaTeX-команд без слеша.
@@ -72,11 +73,48 @@ for (const t of TOPICS) {
   }
 }
 
+for (const t of TOPICS) {
+  if (t.id.endsWith('-practice')) err(t.id, 'id', 'id теми не може закінчуватися на «-practice» (це адреса вкладки тренування)');
+}
+
+// ---------- Бази завдань для тренування ----------
+let taskCount = 0;
+for (const [topicId, load] of Object.entries(TASK_BANKS)) {
+  const where = `tasks/${topicId}`;
+  if (!ids.has(topicId)) err(where, 'TASK_BANKS', 'база для неіснуючої теми');
+  const bank = (await load()).default;
+  if (!Array.isArray(bank) || bank.length < 5) { err(where, '', 'у базі має бути щонайменше 5 завдань'); continue; }
+  const taskIds = new Set();
+  for (const task of bank) {
+    const tid = `${where}#${task.id}`;
+    taskCount++;
+    if (!task.id || taskIds.has(task.id)) err(tid, 'id', 'відсутній або дубль id');
+    taskIds.add(task.id);
+    if (![1, 2, 3].includes(task.level)) err(tid, 'level', 'має бути 1, 2 або 3');
+    if (typeof task.q !== 'string' || typeof task.solution !== 'string') err(tid, 'q/solution', 'обов’язкові поля');
+    if (task.type === 'choice') {
+      if (!Array.isArray(task.options) || task.options.length < 2) err(tid, 'options', 'менше двох варіантів');
+      else if (!Number.isInteger(task.correct) || task.correct < 0 || task.correct >= task.options.length) err(tid, 'correct', 'індекс поза межами');
+    } else if (task.type === 'input') {
+      if (!Array.isArray(task.fields) || !task.fields.length) err(tid, 'fields', 'немає полів відповіді');
+      else task.fields.forEach((f, i) => {
+        if (!f.label || !Number.isFinite(f.answer)) err(tid, `fields[${i}]`, 'потрібні label і числова answer');
+      });
+    } else {
+      err(tid, 'type', `невідомий тип «${task.type}» (choice або input)`);
+    }
+    walk(tid, '', { q: task.q, solution: task.solution, options: task.options });
+  }
+  for (const level of [1, 2, 3]) {
+    if (!bank.some(x => x.level === level)) err(where, 'level', `немає жодного завдання рівня ${level}`);
+  }
+}
+
 if (errors.length) {
   console.error(errors.join('\n'));
   console.error(`\n✗ Помилок: ${errors.length} (тем: ${TOPICS.length})`);
   process.exit(1);
 }
 console.log(katex
-  ? `✓ Контент коректний: ${TOPICS.length} тем, усі формули KaTeX рендеряться.`
-  : `✓ Базові перевірки пройдено: ${TOPICS.length} тем. Повна перевірка KaTeX — після npm install.`);
+  ? `✓ Контент коректний: ${TOPICS.length} тем, ${taskCount} завдань для тренування, усі формули KaTeX рендеряться.`
+  : `✓ Базові перевірки пройдено: ${TOPICS.length} тем, ${taskCount} завдань для тренування. Повна перевірка KaTeX — після npm install.`);

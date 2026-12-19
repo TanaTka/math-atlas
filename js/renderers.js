@@ -1,6 +1,7 @@
 // Рендеринг: сітка тем, сторінка теми (7 блоків), зв'язки, SVG, міні-тест, KaTeX.
 import { TOPICS, GRADES, GRADE_COLORS, getTopic } from './data/index.js';
 import { state, isLearned, recordQuizScore } from './storage.js';
+import { hasPractice } from './data/tasks/index.js';
 
 const $ = id => document.getElementById(id);
 
@@ -136,6 +137,13 @@ export function renderTopicDetail(id) {
       </div>
     </div>
 
+    ${hasPractice(t.id) ? `
+    <nav class="topic-tabs" aria-label="Розділи теми">
+      <a class="topic-tab" id="tab-theory" href="#${t.id}">📖 Теорія і тест</a>
+      <a class="topic-tab" id="tab-practice" href="#${t.id}-practice">💪 Тренування</a>
+    </nav>` : ''}
+
+    <div id="topic-theory">
     <div class="block keywords-box">
       <div class="block-title">🏷️ 1. Ключові слова та позначення</div>
       <div class="keywords-list">
@@ -205,6 +213,8 @@ export function renderTopicDetail(id) {
         `).join('')}
       </div>
     </div>
+    </div>
+    <div id="topic-practice" class="hidden"></div>
   `;
 
   currentQuiz = { topicId: t.id, answers: {} };

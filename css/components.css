@@ -428,3 +428,121 @@ kbd {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Вкладки теми і тренування ---------- */
+
+.topic-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  width: fit-content;
+  max-width: 100%;
+}
+.topic-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+.topic-tab:hover { color: var(--primary); }
+.topic-tab[aria-current="page"] {
+  background: var(--primary);
+  color: #fff;
+}
+
+.practice-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.practice-head h2 { font-size: 1.3rem; }
+.practice-sub { color: var(--text-muted); font-size: 0.9rem; }
+.timer-box { display: flex; align-items: center; gap: 10px; }
+.timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 1.15rem;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.practice-list { display: grid; gap: 14px; }
+.task-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  min-width: 0;
+}
+.task-card.is-correct { border-color: var(--success); }
+.task-card.is-wrong { border-color: var(--error); }
+.task-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.level-1 { background: var(--success-bg); color: var(--success); }
+.level-2 { background: var(--warning-bg); color: var(--warning); }
+.level-3 { background: var(--error-bg); color: var(--error); }
+.task-q { font-size: 1.02rem; margin-bottom: 12px; overflow-x: auto; }
+.task-fields { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+.task-field { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.task-input {
+  width: 110px;
+  min-height: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 16px; /* 16px, щоб iPhone не збільшував сторінку при фокусі */
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.task-input.correct { border-color: var(--success); background: var(--success-bg); }
+.task-input.wrong { border-color: var(--error); background: var(--error-bg); }
+.task-card .quiz-opts { margin-bottom: 12px; }
+.task-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.task-feedback {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--bg);
+  font-size: 0.95rem;
+  overflow-x: auto;
+}
+.task-solution { margin-top: 6px; }
+.practice-summary {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.practice-score { font-size: 1.1rem; }
+
+/* Прокрутка до елементів (scrollIntoView) не ховає їх під липкою шапкою.
+   --header-h оновлює js/app.js відповідно до реальної висоти шапки. */
+html { scroll-padding-top: calc(var(--header-h, 80px) + 8px); }
